@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f6f6f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <title>Sam Farber</title>
     <meta name="description" content="Sam Farber is a founder living in Barcelona, Spain. He co-founded Zealot, an advocacy marketing company used by Cisco, Rippling, ADP and Airtable, and sold it to UserEvidence in 2025. Former Chief of Staff to Shaan Puri and Guinness World Record holder.">
-    <link rel="canonical" href="https://samfarber.win/">
+    <link rel="canonical" href="https://samfarber.me/">
     <link id="favicon" rel="icon" href="data:,">
 
     <meta property="og:type" content="profile">
     <meta property="og:site_name" content="Sam Farber">
-    <meta property="og:url" content="https://samfarber.win/">
+    <meta property="og:url" content="https://samfarber.me/">
     <meta property="og:title" content="Sam Farber — Founder, CEO of Zealot (acquired by UserEvidence)">
     <meta property="og:description" content="Founder living in Barcelona. Built Zealot into advocacy marketing infrastructure for Cisco, Rippling, ADP and Airtable, then sold it to UserEvidence in 2025.">
     <meta property="og:image" content="https://i.imgur.com/g8ZUxKr.jpg">
@@ -26,12 +28,12 @@
     {
       "@context": "https://schema.org",
       "@type": "Person",
-      "@id": "https://samfarber.win/#sam",
+      "@id": "https://samfarber.me/#sam",
       "name": "Sam Farber",
       "alternateName": "Samuel Farber",
-      "url": "https://samfarber.win/",
+      "url": "https://samfarber.me/",
       "image": "https://i.imgur.com/g8ZUxKr.jpg",
-      "email": "sam@samfarber.win",
+      "email": "hisamfarber@gmail.com",
       "description": "Sam Farber is a founder living in Barcelona, Spain. He co-founded Zealot, an advocacy marketing company used by Cisco, Rippling, ADP and Airtable, and sold it to UserEvidence in 2025. He was previously Chief of Staff to Shaan Puri at Inevitable Outcomes and an analyst at J.P. Morgan.",
       "jobTitle": "General Manager, Advocacy",
       "worksFor": {
@@ -57,17 +59,9 @@
         "https://www.linkedin.com/in/samuel-farber",
         "https://www.tiktok.com/@samuel.farber",
         "https://www.espn.com/college-football/player/_/id/4573920/sam-farber",
-        "https://maps.app.goo.gl/RPmdrDriJDvjwRRx6",
-        "https://lettersfromunclesam.beehiiv.com/"
+        "https://maps.app.goo.gl/RPmdrDriJDvjwRRx6"
       ],
       "subjectOf": [
-        {
-          "@type": "Newsletter",
-          "name": "Letters from Uncle Sam",
-          "url": "https://lettersfromunclesam.beehiiv.com/",
-          "author": { "@id": "https://samfarber.win/#sam" },
-          "description": "A few times a month, Sam Farber writes his nephew a letter about living a .01% life."
-        },
         {
           "@type": "NewsArticle",
           "headline": "Watch: Chicago man walks with balloon between his knees for world record",
@@ -84,329 +78,563 @@
     }
     </script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            color: #000;
-            background: #fff;
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 60px 20px;
-        }
-        
-        header {
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #000;
-        }
-        
-        .intro {
-            margin-bottom: 50px;
-            padding-bottom: 30px;
-            border-bottom: 1px solid #000;
-        }
-        
-        h1 {
-            font-size: 2em;
-            margin-bottom: 10px;
-            font-weight: 400;
+        :root {
+            --ink: #000;
+            --muted: #8e8e93;
+            --line: #d1d1d6;
+            --them: #e9e9eb;
+            --me: #007aff;
+            --bg: #fff;
+            --link: #007aff;
+            --green: #248a3d;
+            --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --col: 680px;
+            --bar: rgba(246, 246, 246, 0.9);
         }
 
-        .header-top {
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: var(--sans);
+            font-size: 17px;
+            line-height: 22px;
+            letter-spacing: -0.01em;
+            color: var(--ink);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection { background: #b3d7ff; }
+
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+        :focus-visible { outline: 2px solid var(--me); outline-offset: 2px; }
+
+        /* ---------- Header ---------- */
+        .chat-head {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--bar);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.18);
+        }
+
+        .chat-head-inner {
+            max-width: var(--col);
+            margin: 0 auto;
+            padding: 8px 8px 7px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+
+        .back {
+            justify-self: start;
+            display: inline-flex;
+            align-items: center;
+            width: 44px;
+            height: 44px;
+            justify-content: center;
+            color: var(--me);
+            background: none;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .back svg { width: 13px; height: 22px; }
+
+        .who {
+            grid-column: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            text-align: center;
+            color: inherit;
+        }
+
+        .who img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .who h1 {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 16px;
+            letter-spacing: 0;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+            gap: 2px;
         }
 
-        .social-icons {
-            display: flex;
-            gap: 8px;
+        .who h1::after {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-right: 1.5px solid var(--muted);
+            border-bottom: 1.5px solid var(--muted);
+            transform: rotate(-45deg);
+            margin-left: 2px;
         }
+
+        .social-icons { grid-column: 3; justify-self: end; display: flex; }
 
         .social-icons a {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 24px;
-            height: 24px;
-            color: #000;
-            text-decoration: none;
-            cursor: pointer;
+            width: 40px;
+            height: 44px;
+            color: var(--me);
         }
 
-        .social-icons a:hover {
-            opacity: 0.7;
+        .social-icons a:hover { opacity: 0.6; }
+
+        .social-icons svg { width: 20px; height: 20px; fill: currentColor; }
+
+        /* ---------- Thread ---------- */
+        .thread {
+            max-width: var(--col);
+            margin: 0 auto;
+            padding: 12px 16px 170px;
+            display: flex;
+            flex-direction: column;
         }
 
-        .social-icons svg {
-            width: 20px;
+        .stamp {
+            align-self: center;
+            font-size: 11px;
+            line-height: 13px;
+            color: var(--muted);
+            margin: 4px 0 10px;
+            letter-spacing: 0;
+        }
+
+        .stamp b { font-weight: 600; }
+
+        .msg {
+            position: relative;
+            max-width: min(75%, 440px);
+            padding: 7px 12px 7px;
+            border-radius: 18px;
+            margin-top: 2px;
+            overflow-wrap: anywhere;
+        }
+
+        .msg a { text-decoration: underline; }
+        .msg.them a { color: var(--me); }
+
+        .msg.them { align-self: flex-start; background: var(--them); color: #000; }
+        .msg.me { align-self: flex-end; background: var(--me); color: #fff; }
+        .msg.me a { color: #fff; }
+
+        .msg.them + .msg.me, .card + .msg.me, .delivered + .msg.me { margin-top: 14px; }
+        .msg.me + .msg.them, .msg.me + .typing, .delivered + .msg.them, .delivered + .typing { margin-top: 10px; }
+
+        /* the tail: only on the last bubble of a run */
+        .msg.me:not(:has(+ .msg.me))::before,
+        .msg.them:not(:has(+ .msg.them, + .card, + .typing))::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
             height: 20px;
-            fill: currentColor;
+            width: 20px;
         }
-        h2 {
-            font-size: 1.8em;
-            margin-bottom: 10px;
+
+        .msg.me:not(:has(+ .msg.me))::after,
+        .msg.them:not(:has(+ .msg.them, + .card, + .typing))::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 10px;
+            height: 20px;
+            background: var(--bg);
+        }
+
+        .msg.me:not(:has(+ .msg.me))::before { right: -7px; background: var(--me); border-bottom-left-radius: 16px 14px; }
+        .msg.me:not(:has(+ .msg.me))::after { right: -10px; border-bottom-left-radius: 10px; }
+        .msg.them:not(:has(+ .msg.them, + .card, + .typing))::before { left: -7px; background: var(--them); border-bottom-right-radius: 16px 14px; }
+        .msg.them:not(:has(+ .msg.them, + .card, + .typing))::after { left: -10px; border-bottom-right-radius: 10px; }
+
+        .msg.photo {
+            padding: 0;
+            overflow: hidden;
+            background: none;
+            max-width: min(66%, 300px);
+            border-radius: 18px;
+        }
+
+        .msg.photo::before, .msg.photo::after { display: none; }
+
+        .msg.photo img { display: block; width: 100%; height: auto; }
+
+        .delivered {
+            align-self: flex-end;
+            font-size: 11px;
+            line-height: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            margin: 3px 2px 0 0;
+            letter-spacing: 0;
+        }
+
+        .typing {
+            align-self: flex-start;
+            display: inline-flex;
+            gap: 4px;
+            padding: 12px 14px;
+            margin-top: 2px;
+            border-radius: 18px;
+            background: var(--them);
+        }
+
+        .typing i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #8e8e93;
+            animation: dot 1.2s infinite ease-in-out;
+        }
+
+        .typing i:nth-child(2) { animation-delay: 0.15s; }
+        .typing i:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes dot {
+            0%, 60%, 100% { opacity: 0.35; }
+            30% { opacity: 1; }
+        }
+
+        .pop { animation: pop 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .msg.them.pop, .card.pop, .typing.pop { transform-origin: left bottom; }
+        .msg.me.pop { transform-origin: right bottom; }
+
+        @keyframes pop {
+            from { opacity: 0; transform: scale(0.9) translateY(6px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pop, .typing i { animation: none; }
+        }
+
+        /* ---------- Section card: a big gray bubble ---------- */
+        .card {
+            align-self: stretch;
+            margin-top: 2px;
+            border-radius: 18px;
+            padding: 2px 16px 16px;
+            background: var(--them);
+            line-height: 1.4;
+            overflow: hidden;
+        }
+
+        .js .library { display: none; }
+
+        .library .panel { max-width: var(--col); margin: 0 auto; padding: 24px 16px; }
+        .library .panel::before { content: attr(data-title); display: block; font-size: 1.4rem; font-weight: 600; margin-bottom: 8px; }
+
+        .panel-lead { color: var(--muted); margin: 12px 0 4px; }
+
+        .item { padding: 14px 0; border-top: 0.5px solid var(--line); }
+        .item:first-child { border-top: 0; }
+        .item:last-child { padding-bottom: 0; }
+
+        .item h3 {
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 22px;
+            margin-bottom: 6px;
+            text-wrap: balance;
+        }
+
+        .item h3:only-child { margin-bottom: 0; }
+
+        .item h3 .yr {
+            display: block;
+            font-size: 13px;
             font-weight: 400;
+            line-height: 16px;
+            color: #6c6c70;
+            margin-bottom: 2px;
+            font-variant-numeric: tabular-nums;
         }
-        
-        .section {
-            margin-bottom: 10px;
+
+        .item p { margin-bottom: 8px; max-width: 66ch; }
+        .item p:last-child { margin-bottom: 0; }
+
+        .item p.clamp {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
-        
-        .section-header {
-            padding: 15px 0;
+
+        .more {
+            font: inherit;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--me);
+            background: none;
+            border: 0;
+            padding: 4px 0;
+            margin: -2px 0 6px;
             cursor: pointer;
-            font-size: 1.1em;
-            user-select: none;
-            border-bottom: 1px solid #000;
-        }
-        
-        .section-header:hover {
-            opacity: 0.7;
-        }
-        
-        .section-header::before {
-            content: '+ ';
-            margin-right: 8px;
-        }
-        
-        .section-header.active::before {
-            content: '− ';
-        }
-        
-        .section-content {
-            display: none;
-            padding: 25px 0;
-        }
-        
-        .section-content.active {
             display: block;
         }
-        
-        .item {
-            margin-bottom: 30px;
-        }
-        
-        .item:last-child {
-            margin-bottom: 0;
-        }
-        
-        .item h3 {
-            font-weight: 500;
-            margin-bottom: 8px;
-        }
-        
-        .item .meta {
-            font-size: 0.9em;
-            margin-bottom: 12px;
-            opacity: 0.7;
-        }
-        
-        .splits {
-            border-collapse: collapse;
-            width: 100%;
-            max-width: 460px;
-            margin: 16px 0;
-            font-size: 0.95em;
-        }
-        
-        .splits th, .splits td {
-            text-align: left;
-            padding: 7px 14px 7px 0;
-            border-bottom: 1px solid #ddd;
-        }
-        
-        .splits th {
-            font-weight: 500;
-            border-bottom: 1px solid #000;
-        }
-        
-        .splits td:last-child, .splits th:last-child {
-            padding-right: 0;
-            opacity: 0.7;
-        }
-        
-        .splits tr:last-child td {
-            border-bottom: none;
-            border-top: 1px solid #000;
-            font-weight: 500;
-        }
-        
-        .splits tr:last-child td:last-child {
-            opacity: 1;
-        }
-        
-        .item p {
-            line-height: 1.7;
-            margin-bottom: 12px;
-        }
-        
-        .item p:last-child {
-            margin-bottom: 0;
-        }
-        
-        .item a {
-            color: #0000EE;
-            text-decoration: underline;
-        }
-        
-        .item a:hover {
-            opacity: 0.7;
+
+        .item h3.year-head { font-size: 22px; line-height: 28px; font-weight: 700; }
+
+        .item .meta { font-size: 0.9em; margin-bottom: 10px; color: #6c6c70; }
+
+        .item img { border-radius: 14px !important; max-width: 100%; height: auto; }
+
+        .item iframe { max-width: 100%; border-radius: 14px; border: 0; background: #fff; }
+        .item iframe[width="640"] { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+        .shipped {
+            margin: 0 0 10px;
+            padding: 10px 14px;
+            background: #fff;
+            border-radius: 14px;
         }
 
-        .image-gallery {
+        .shipped-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 4px;
+        }
+
+        .shipped ul { list-style: none; }
+        .shipped li { position: relative; padding-left: 22px; font-size: 15px; line-height: 20px; }
+        .shipped li + li { margin-top: 4px; }
+        .shipped li::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 5px;
+            width: 10px;
+            height: 5px;
+            border-left: 2px solid var(--green);
+            border-bottom: 2px solid var(--green);
+            transform: rotate(-45deg);
+        }
+
+        .splits { border-collapse: collapse; width: 100%; max-width: 460px; margin: 12px 0; font-size: 15px; font-variant-numeric: tabular-nums; }
+        .splits th, .splits td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 0.5px solid var(--line); }
+        .splits th { font-weight: 600; }
+        .splits td:last-child, .splits th:last-child { padding-right: 0; color: #6c6c70; }
+        .splits tr:last-child td { border-bottom: none; border-top: 1px solid #000; font-weight: 600; }
+        .splits tr:last-child td:last-child { color: inherit; }
+
+        .image-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        .image-row img { width: 48%; max-width: 260px; object-fit: contain; background: #fff; }
+
+        .image-gallery, .carousel {
             display: flex;
-            gap: 15px;
+            gap: 6px;
             overflow-x: auto;
-            padding: 15px 0;
-            margin: 20px 0;
-        }
-
-        .image-gallery img {
-            flex: 0 0 auto;
-            width: 300px;
-            max-height: 400px;
-            object-fit: contain;
-            border-radius: 8px;
-            transition: transform 0.3s ease;
-            cursor: pointer;
-            background: #f5f5f5;
-        }
-
-        .image-gallery img:hover {
-            transform: scale(1.1);
-        }
-
-        .image-gallery::-webkit-scrollbar {
-            height: 8px;
-        }
-
-        .image-gallery::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 4px;
-        }
-
-        .image-gallery::-webkit-scrollbar-thumb {
-            background: #888;
-            border-radius: 4px;
-        }
-
-        .image-gallery::-webkit-scrollbar-thumb:hover {
-            background: #555;
-        }
-
-        .image-row {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 15px 0 0 0;
-        }
-
-        .image-row img {
-            width: 48%;
-            max-width: 260px;
-            border-radius: 8px;
-            object-fit: contain;
-            background: #f5f5f5;
-        }
-
-        .carousel {
-            display: flex;
-            gap: 15px;
-            overflow-x: auto;
-            padding: 15px 0;
-            margin: 10px 0 25px 0;
+            margin: 12px -16px 6px;
+            padding: 0 16px 2px;
+            scroll-padding-left: 16px;
             scroll-snap-type: x mandatory;
+            overscroll-behavior-x: contain;
+            scrollbar-width: none;
         }
+
+        .image-gallery::-webkit-scrollbar, .carousel::-webkit-scrollbar { display: none; }
+
+        .image-gallery img { flex: none; width: 220px; max-height: 300px; object-fit: cover; }
 
         .carousel-item {
             position: relative;
-            flex: 0 0 auto;
-            width: 300px;
-            height: 400px;
+            flex: none;
+            width: 210px;
+            height: 280px;
             scroll-snap-align: start;
-            border-radius: 8px;
+            border-radius: 14px;
             overflow: hidden;
-            background: #f5f5f5;
+            background: #fff;
         }
 
-        .carousel-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+        .carousel-item img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0 !important; }
 
         .carousel-caption {
             position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            padding: 8px 10px;
-            background: rgba(0, 0, 0, 0.6);
+            left: 0; right: 0; bottom: 0;
+            padding: 28px 10px 9px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
             color: #fff;
-            font-size: 0.85em;
-            line-height: 1.4;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 16px;
         }
 
-        .carousel::-webkit-scrollbar {
-            height: 8px;
+        /* ---------- Composer ---------- */
+        .composer {
+            position: fixed;
+            left: 0; right: 0; bottom: 0;
+            z-index: 20;
+            background: var(--bar);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-top: 0.5px solid rgba(0, 0, 0, 0.18);
+            padding-bottom: env(safe-area-inset-bottom);
         }
 
-        .carousel::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 4px;
+        .no-js .composer { display: none; }
+
+        .composer-inner { max-width: var(--col); margin: 0 auto; padding: 8px 0 8px; }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0 12px 8px;
         }
 
-        .carousel::-webkit-scrollbar-thumb {
-            background: #888;
-            border-radius: 4px;
+        @media (max-width: 600px) {
+            .chips {
+                -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+                mask-image: linear-gradient(to right, #000 85%, transparent);
+            }
         }
 
-        .carousel::-webkit-scrollbar-thumb:hover {
-            background: #555;
-        }
+        .chips.end { -webkit-mask-image: none; mask-image: none; }
+        .chips::-webkit-scrollbar { display: none; }
 
-        .writeup-page {
-            display: none;
-        }
-
-        .writeup-page.active {
-            display: block;
-        }
-
-        .back-link {
-            color: #0000EE;
-            text-decoration: underline;
+        .chips button {
+            flex: none;
+            font: inherit;
+            font-size: 15px;
+            line-height: 20px;
+            letter-spacing: -0.01em;
+            color: var(--me);
+            background: #fff;
+            border: 0.5px solid rgba(0, 0, 0, 0.16);
+            border-radius: 999px;
+            padding: 7px 13px;
+            white-space: nowrap;
             cursor: pointer;
-            margin-bottom: 30px;
-            display: inline-block;
+            transition: transform 0.12s ease;
         }
 
-        .back-link:hover {
-            opacity: 0.7;
+        .chips button:active { transform: scale(0.95); }
+
+        @media (hover: hover) {
+            .chips button:hover { background: #f2f2f7; }
         }
 
-        .intro p {
-            margin-bottom: 12px;
-            line-height: 1.7;
+        .entry { display: flex; align-items: center; gap: 8px; padding: 0 12px; }
+
+        .entry .plus {
+            flex: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 0;
+            background: #e5e5ea;
+            color: #6c6c70;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .entry .plus svg { width: 16px; height: 16px; }
+
+        .field {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            min-height: 36px;
+            border: 0.5px solid #c7c7cc;
+            border-radius: 18px;
+            background: #fff;
+            padding: 2px 3px 2px 14px;
+        }
+
+        .field input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: none;
+            font: inherit;
+            font-size: 17px;
+            color: #000;
+            padding: 5px 0;
+        }
+
+        .field input::placeholder { color: #a1a1a6; }
+
+        .send {
+            flex: none;
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--me);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .send svg { width: 14px; height: 14px; }
+        .send:disabled { opacity: 0; transform: scale(0.6); pointer-events: none; }
+
+        /* writeups (hidden for now) */
+        .writeup-page { display: none; }
+        .writeup-page.active { display: block; }
+        .back-link { cursor: pointer; color: var(--link); display: inline-block; margin-bottom: 30px; }
+
+        @media (max-width: 600px) {
+            .thread { padding: 10px 12px 190px; }
+            .msg { max-width: 78%; }
+            .card { padding: 2px 14px 14px; }
+            .image-gallery, .carousel { margin: 10px -14px 6px; padding: 0 14px 2px; scroll-padding-left: 14px; }
+            .carousel-item { width: 60vw; height: calc(60vw * 1.33); }
+            .chips {
+                display: grid;
+                grid-auto-flow: column;
+                grid-template-rows: auto auto;
+                grid-auto-columns: max-content;
+                justify-content: start;
+                padding-left: 12px;
+            }
+            .chips button[hidden] { display: none; }
         }
     </style>
 </head>
 <body>
     <div id="main-content">
-        <header>
-            <div class="header-top">
-                <h1>Sam Farber</h1>
+        <header class="chat-head">
+            <div class="chat-head-inner">
+                <button type="button" class="back" aria-label="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+                    <svg viewBox="0 0 13 22" aria-hidden="true"><path d="M11 2 2 11l9 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="who">
+                    <img src="images/avatar.jpg" alt="Sam Farber" width="56" height="56">
+                    <h1>Sam Farber</h1>
+                </div>
                 <div class="social-icons">
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sam@samfarber.win&su=Hey%20Sam&body=Hey%2C%20it%27s%20Sam.%20If%20you%20decided%20to%20click%20this%20button%2C%20it%20means%20something%20I%20wrote%20resonated%20with%20you!%0D%0A%0D%0AI'm%20glad%20using%20Cursor%20to%20build%20this%20wasn't%20a%20complete%20waste%20of%20time%20%3A)%0D%0A%0D%0AExcited%20to%20meet%20you!%0D%0A%0D%0A--" target="_blank" rel="noopener noreferrer" aria-label="Email" title="Email">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hisamfarber@gmail.com&su=Hey%20Sam&body=Hey%2C%20it%27s%20Sam.%20If%20you%20decided%20to%20click%20this%20button%2C%20it%20means%20something%20I%20wrote%20resonated%20with%20you!%0D%0A%0D%0AI'm%20glad%20using%20Cursor%20to%20build%20this%20wasn't%20a%20complete%20waste%20of%20time%20%3A)%0D%0A%0D%0AExcited%20to%20meet%20you!%0D%0A%0D%0A--" target="_blank" rel="noopener noreferrer" aria-label="Email" title="Email">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm2-.5v.33l8 5.33 8-5.33V5.5H4zm16 13V8.2l-7.45 4.97a1 1 0 0 1-1.1 0L4 8.2v10.3h16z"/>
                         </svg>
@@ -423,15 +651,91 @@
                     </a>
                 </div>
             </div>
-            <p style="margin: 10px 0 15px 0; line-height: 1.7;">I've been building businesses since I was 6 (still haven't nailed that lemonade recipe tho). It's all I've ever known and all I want to do.</p>
         </header>
 
-        <main>
-        <div class="section">
-            <div class="section-header" onclick="toggleSection(this)">Quests</div>
-            <div class="section-content">
-                <div class="item">
-                    <h3>2026: Guinness World Record Holder (pending official review)</h3>
+        <main class="thread" id="thread" aria-live="polite">
+            <div class="stamp" id="stamp"><b>Today</b></div>
+            <div class="msg them intro">hey I'm Sam</div>
+            <div class="msg them intro">sold my ai company zealot to userevidence last year</div>
+            <div class="msg them intro">also set a record</div>
+            <div class="msg photo them intro"><img src="https://i.imgur.com/g8ZUxKr.jpg" alt="My Guinness World Record attempt"></div>
+        </main>
+
+        <div class="library">
+
+                <section class="panel" id="work" data-title="W2s">
+                <div class="item dated">
+                    <h3><span class="yr">2025–Present</span><span class="t">GM, Advocacy at UserEvidence</span></h3>
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2024</span><span class="t">Chief of Staff, Inevitable Outcomes</span></h3>
+                    <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Helped launch Workstreet</li><li>Helped launch 5 Tweet Tuesday</li><li>Helped launch somewhere.com</li><li>Projects for My First Million</li></ul></div>
+                    <p>I was Shaan Puri's Chief of Staff, left to go full-time on Zealot.</p>
+                    <p>Got the job after sending Shaan 50+ emails with ideas.</p>
+
+                    <div class="carousel">
+                        <figure class="carousel-item">
+                            <img src="images/shaan-advice-to-22yo-chief-of-staff.jpg" alt="Shaan's advice to his 22yo chief of staff: looking for new info is not the way to learn. Find the most true truths and hear them until you act on them">
+                            <figcaption class="carousel-caption">One of the best pieces of advice I got from Shaan.</figcaption>
+                        </figure>
+                        <figure class="carousel-item">
+                            <img src="images/recording-my-first-million.jpg" alt="Recording My First Million with Shaan and Arie">
+                            <figcaption class="carousel-caption">Recording My First Million with Shaan and Arie.</figcaption>
+                        </figure>
+                        <figure class="carousel-item">
+                            <img src="images/shaan-how-to-go-viral-framework.jpg" alt="Shaan's framework: how to go viral on social media">
+                            <figcaption class="carousel-caption">Shaan's "how to go viral" framework.</figcaption>
+                        </figure>
+                    </div>
+
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2023–2024</span><span class="t">Technology & Disruptive Commerce Analyst, J.P. Morgan</span></h3>
+                    <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Venture debt for 5+ high-growth startups, $5M+ total</li><li>LBO model for a $75M buyout</li><li>Due diligence on 20+ deals</li></ul></div>
+                    <p>Worked in even more spreadsheets.</p>
+                    <img src="https://i.imgur.com/YKBypc2.jpg" alt="Pointing at my JPMorgan termination email" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2023</span><span class="t">Generalist Intern, Gateway X</span></h3>
+                    <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Helped launch Bootstrapped Giants</li><li>Viral posts that reached millions</li><li>Jesse Pujji's "$1 billion venture studio" headline</li></ul></div>
+                    <p>Helped launch Bootstrapped Giants, a fast-growing media company for founders. My job was to help start & scale multi-million dollar businesses. I wrote viral posts that reached millions and created Jesse Pujji's main headline: building a $1 billion venture studio. Check out the posts: <a href="https://x.com/jspujji/status/1732025605875441773" target="_blank">here</a> and <a href="https://x.com/jspujji/status/1734202008352022923" target="_blank">here</a></p>
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2022–2023</span><span class="t">Growth & Product, BoldVoice</span></h3>
+                    <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Influencer campaign: thousands of downloads, campaign ROI up 150%</li><li>New subscription screen: opt-ins up 22%</li><li>Ambassador and customer advocacy program</li></ul></div>
+                    <p>Helped grow BoldVoice through ambassadors and customer advocacy, which was voted one of the best apps in the world by Google in 2021.</p>
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2022</span><span class="t">Summer Analyst, J.P. Morgan</span></h3>
+                    <p>I cold emailed my way into a banking internship at J.P. Morgan, which has a 0.6%-0.7% acceptance rate.</p>
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2021–2022</span><span class="t">Growth & Product, Kunduz</span></h3>
+                    <p>One of inc.com's 50 World-changing startups.</p>
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2021</span><span class="t">Summer Intern, Gallagher</span></h3>
+                    <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Launch PR for the $30B Willis Towers Watson deal</li><li>A/B test reporting that lifted social shares 35%</li></ul></div>
+                    <p>Got coffee & bagels for people.</p>
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2018–2020</span><span class="t">Delivery Driver, Domino's</span></h3>
+                    <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>50 pizzas to a high school every Monday night</li></ul></div>
+                    <p>Every Monday night I got to deliver 50 pizzas to a local high school. I got a $50 tip every time. It was awesome.</p>
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2016</span><span class="t">Private Swim Lessons for Kids</span></h3>
+                    <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Kids who can swim</li></ul></div>
+                    <p>Private swimming instructor. Helped teach kids how to swim. It also gave me one of my best "off-balance-sheet" wins: my high school only let seniors park, and you had to pay. Unless you were staff. So without asking, I just started parking in the staff lot - the best spot in a school with 5,000+ kids. I parked there for free until senior year, when a system update flagged me and I got reported to the dean.</p>
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2012</span><span class="t">Washing dishes at my dad's restaurant</span></h3>
+                    <p>Learned I never wanted to trade time for money.</p>
+                </div>
+                </section>
+                <section class="panel" id="projects" data-title="Projects">
+                <div class="item dated">
+                    <h3><span class="yr">2026</span><span class="t">Guinness World Record Holder (pending official review)</span></h3>
                     <p>On July 9, 2026, I set the fastest time ever recorded for walking 10 meters holding a balloon between the knees — 3.5 seconds, beating the previous record of 3.91 seconds held by Swedish TV host Rickard Sjöberg since November 2025. Evidence is currently under review by Guinness World Records.</p>
                     <p>As seen on: <a href="https://www.yahoo.com/news/world/articles/watch-chicago-man-walks-balloon-164953182.html" target="_blank" rel="noopener noreferrer">Yahoo News</a>, <a href="https://abc7chicago.com/post/chicago-man-sam-farber-makes-world-record-attempt-fastest-10-meters-walked-holding-balloon-between-legs/19472965/" target="_blank" rel="noopener noreferrer">ABC7 Chicago</a></p>
                     <div style="margin: 15px 0;">
@@ -446,16 +750,13 @@
                         <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7471951632130260992?compact=1" height="399" width="504" frameborder="0" allowfullscreen="" title="Embedded post" style="max-width: 100%;"></iframe>
                     </div>
                 </div>
-                <div class="item">
-                    <h3>2025-Present: GM, Advocacy at UserEvidence</h3>
-                </div>
-                <div class="item">
-                    <h3>2025-Present: Google Maps Influencer</h3>
+                <div class="item dated">
+                    <h3><span class="yr">2025–Present</span><span class="t">Google Maps Influencer</span></h3>
                     <p>Recognized by Google as a Level 5 Local Guide on Google Maps. Leveraging this to become the local Google Maps reviewer.</p>
                     <a href="https://maps.app.goo.gl/RPmdrDriJDvjwRRx6?g_st=i" target="_blank" rel="noopener noreferrer">View my Google Maps profile</a>
                 </div>
-                <div class="item">
-                    <h3>2023-2025: CEO & Co-Founder, Zealot (Acquired by UserEvidence)</h3>
+                <div class="item dated">
+                    <h3><span class="yr">2023–2025</span><span class="t">CEO & Co-Founder, Zealot (Acquired by UserEvidence)</span></h3>
                     <p>I had 3 credit hours left to graduate. I did not want to take another class.</p>
                     <p>So I came up with a better idea: what if I used the company I was already starting as those 3 credits? The head of the business school said absolutely not. This was impossible. So I started digging through the school's rulebook and found a semi loophole with an independent study. I just needed someone to sponsor me. I cold emailed every professor until one said yes. We cut through every bottleneck and turned a process that was supposed to take 8 weeks into 24 hours.</p>
                     <p>That taught me one of my favorite rules: the world is way more bendable than it looks if you just push :)</p>
@@ -507,116 +808,51 @@
 
                     <p>More from building this: <a href="https://www.linkedin.com/posts/samuel-farber_tbh-didnt-think-id-ever-share-this-publicly-activity-7366513656265654276-iBX1" target="_blank">the real story</a>, <a href="https://www.linkedin.com/feed/update/urn:li:activity:7278789454138355715/" target="_blank">early days</a></p>
                 </div>
-                <div class="item">
-                    <h3>2024: Chief of Staff, Inevitable Outcomes</h3>
-                    <p>I was Shaan Puri's Chief of Staff, left to go full-time on Zealot.</p>
-                    <p>Got the job after sending Shaan 50+ emails with ideas & helped with projects like launching Workstreet, 5 Tweet Tuesday, somewhere.com & My First Million.</p>
-
-                    <div class="carousel">
-                        <figure class="carousel-item">
-                            <img src="images/shaan-advice-to-22yo-chief-of-staff.jpg" alt="Shaan's advice to his 22yo chief of staff: looking for new info is not the way to learn. Find the most true truths and hear them until you act on them">
-                            <figcaption class="carousel-caption">One of the best pieces of advice I got from Shaan.</figcaption>
-                        </figure>
-                        <figure class="carousel-item">
-                            <img src="images/recording-my-first-million.jpg" alt="Recording My First Million with Shaan and Arie">
-                            <figcaption class="carousel-caption">Recording My First Million with Shaan and Arie.</figcaption>
-                        </figure>
-                        <figure class="carousel-item">
-                            <img src="images/shaan-how-to-go-viral-framework.jpg" alt="Shaan's framework: how to go viral on social media">
-                            <figcaption class="carousel-caption">Shaan's "how to go viral" framework.</figcaption>
-                        </figure>
-                    </div>
-
-                </div>
-                <div class="item">
-                    <h3>2023-2024: Technology & Disruptive Commerce Analyst, J.P. Morgan</h3>
-                    <p>Worked in even more spreadsheets.</p>
-                    <img src="https://i.imgur.com/YKBypc2.jpg" alt="Pointing at my JPMorgan termination email" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
-                </div>
-                <div class="item">
-                    <h3>2023: Generalist Intern, Gateway X</h3>
-                    <p>Helped launch Bootstrapped Giants, a fast-growing media company for founders. My job was to help start & scale multi-million dollar businesses. I wrote viral posts that reached millions and created Jesse Pujji's main headline: building a $1 billion venture studio. Check out the posts: <a href="https://x.com/jspujji/status/1732025605875441773" target="_blank">here</a> and <a href="https://x.com/jspujji/status/1734202008352022923" target="_blank">here</a></p>
-                </div>
-                <div class="item">
-                    <h3>2022-2023: Growth & Product, BoldVoice</h3>
-                    <p>Helped grow BoldVoice through ambassadors and customer advocacy, which was voted one of the best apps in the world by Google in 2021.</p>
-                </div>
-                <div class="item">
-                    <h3>2022: Summer Analyst, J.P. Morgan</h3>
-                    <p>I cold emailed my way into a banking internship at J.P. Morgan, which has a 0.6%-0.7% acceptance rate.</p>
-                </div>
-                <div class="item">
-                    <h3>2021-2022: Growth & Product, Kunduz</h3>
-                    <p>One of inc.com's 50 World-changing startups.</p>
-                </div>
-                <div class="item">
-                    <h3>2021: Summer Intern, Gallagher</h3>
-                    <p>Got coffee & bagels for people.</p>
-                </div>
-                <div class="item">
-                    <h3>2020-2021: Co-Founder, Postgame</h3>
+                <div class="item dated">
+                    <h3><span class="yr">2020–2021</span><span class="t">Co-Founder, Postgame</span></h3>
                     <p>First tech startup where I tried to build the LinkedIn for sports professionals with an ex-NFL player.</p>
                 </div>
-                <div class="item">
-                    <h3>2020: Went viral on TikTok</h3>
+                <div class="item dated">
+                    <h3><span class="yr">2020</span><span class="t">Went viral on TikTok</span></h3>
                     <p>Got curious about how to go viral on TikTok when it was just coming out and grew the account to 5M views & 10K+ followers in a year-ish. <a href="https://www.tiktok.com/@samuel.farber" target="_blank">@samuel.farber</a></p>
                     <img src="images/tiktok-viral-content.png" alt="TikTok viral content - Uncle Sam (@samuel.farber) with 10K+ followers and 593.7K likes" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
                 </div>
-                <div class="item">
-                    <h3>2020-Present: Started the #1 Ranked Tweet Tapestry Store in the world</h3>
-                    <p>I wanted to learn how to do marketing for DTC products and Etsy seemed easier since buyers were already there vs Shopify. Figured out how to use Etsy SEO to get to top search results by leveraging a different name, using a tagging hack I found, etc. to become the #1 seller of stuff with tweets on them.</p>
+                <div class="item dated">
+                    <h3><span class="yr">2020–Present</span><span class="t">Twillows, the #1 tweet tapestry store on Etsy</span></h3>
+                    <p>I wanted to learn how to do marketing for DTC products and Etsy seemed easier since buyers were already there vs Shopify. Figured out how to use Etsy SEO to get to top search results by leveraging a different name, using a tagging hack I found, etc. to become the #1 seller of stuff with tweets on them. $100K in lifetime revenue so far.</p>
                     <p><a href="https://www.etsy.com/shop/TweetsOnThings?ref=shop_sugg_market" target="_blank">My Etsy store (TweetsOnThings)</a> - still running!</p>
                     <div class="image-row">
                         <img src="images/tweet-tapestry-store-listing.jpg" alt="Tweet tapestry store listing">
                         <img src="images/tweet-tapestry-store-page.jpg" alt="Tweet tapestry store page">
                     </div>
                 </div>
-                <div class="item">
-                    <h3>2019-2022: Ex-D1 Athlete, Butler Football</h3>
+                <div class="item dated">
+                    <h3><span class="yr">2019–2022</span><span class="t">Ex-D1 Athlete, Butler Football</span></h3>
                     <p>No, this isn't an error. Never stepped on the field lol. Amidst a labrum injury and also not being good enough I guess.</p>
                     <p><a href="https://www.espn.com/college-football/player/_/id/4573920/sam-farber" target="_blank">My ESPN profile (complete with no stats)</a></p>
                     <img src="images/butler-football.png" alt="Butler Football roster page: Sam Farber, #18 WR" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
                 </div>
-                <div class="item">
-                    <h3>2019-2020: Ran the #1 underground Madden gambling ring in the world</h3>
+                <div class="item dated">
+                    <h3><span class="yr">2019–2020</span><span class="t">Ran the #1 underground Madden gambling ring in the world</span></h3>
                     <p>Connected the best Madden players in the world and took a hefty 50% cut on every game.</p>
                     <img src="images/underground-madden-gambling-ring.jpg" alt="Underground Madden gambling ring" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
                 </div>
-                <div class="item">
-                    <h3>2018-2020: Delivery Driver, Domino's</h3>
-                    <p>Every Monday night I got to deliver 50 pizzas to a local high school. I got a $50 tip every time. It was awesome.</p>
-                </div>
-                <div class="item">
-                    <h3>2016: Private Swim Lessons for Kids</h3>
-                    <p>Private swimming instructor. Helped teach kids how to swim. It also gave me one of my best "off-balance-sheet" wins: my high school only let seniors park, and you had to pay. Unless you were staff. So without asking, I just started parking in the staff lot - the best spot in a school with 5,000+ kids. I parked there for free until senior year, when a system update flagged me and I got reported to the dean.</p>
-                </div>
-                <div class="item">
-                    <h3>2014: Tried to file a world record for the smallest pencil LOL</h3>
+                <div class="item dated">
+                    <h3><span class="yr">2014</span><span class="t">Tried to file a world record for the smallest pencil LOL</span></h3>
                     <img src="images/world-record-pencil-attempt.jpg" alt="World record pencil attempt" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
                 </div>
-                <div class="item">
-                    <h3>2013: Jailbreaking iPods for friends, flipping lifesavers for "pack paws" in middle school</h3>
+                <div class="item dated">
+                    <h3><span class="yr">2013</span><span class="t">Jailbreaking iPods for friends, flipping lifesavers for "pack paws" in middle school</span></h3>
                 </div>
-                <div class="item">
-                    <h3>2012: Washing dishes at my dad's restaurant</h3>
-                    <p>Learned I never wanted to trade time for money.</p>
-                </div>
-                <div class="item">
-                    <h3>2007: Unlimited money glitch</h3>
+                <div class="item dated">
+                    <h3><span class="yr">2007</span><span class="t">Unlimited money glitch</span></h3>
                     <p>Didn't have enough money to buy the new DS, and my parents said, "You have to find a way to make money." So, like any kid would, I started feeding dollar bills into our printer while they were at work, not realizing it used literal printer paper. Mom was not happy when she saw.</p>
                     <img src="images/unlimited-money-glitch.jpg" alt="Unlimited money glitch" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
                 </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="section-header" onclick="toggleSection(this)">Mini Adventures</div>
-            <div class="section-content">
+                </section>
+                <section class="panel" id="adventures" data-title="Mini Adventures">
                 <div class="item">
-                    <p>A year-by-year list of some things I've crossed off my f*ck it list</p>
-                </div>
-                <div class="item">
-                    <h3>2026</h3>
+                    <h3 class="year-head">2026</h3>
                     <div class="carousel">
                         <figure class="carousel-item">
                             <img src="images/our-wedding.jpg" alt="Our wedding">
@@ -777,7 +1013,7 @@
                     </div>
                 </div>
                 <div class="item">
-                    <h3>2025</h3>
+                    <h3 class="year-head">2025</h3>
                     <div class="carousel">
                         <figure class="carousel-item">
                             <img src="images/skiing-in-vail.jpeg" alt="Skiing in Vail">
@@ -874,7 +1110,7 @@
                     </div>
                 </div>
                 <div class="item">
-                    <h3>2024</h3>
+                    <h3 class="year-head">2024</h3>
                     <div class="carousel">
                         <figure class="carousel-item">
                             <img src="images/proposing-to-my-life-partner.jpg" alt="Proposing to my life partner">
@@ -935,7 +1171,7 @@
                     </div>
                 </div>
                 <div class="item">
-                    <h3>2023</h3>
+                    <h3 class="year-head">2023</h3>
                     <div class="carousel">
                         <figure class="carousel-item">
                             <img src="images/brother-and-sister-in-law-getting-married.jpg" alt="Brother and sister-in-law getting married">
@@ -964,7 +1200,7 @@
                     </div>
                 </div>
                 <div class="item">
-                    <h3>2022</h3>
+                    <h3 class="year-head">2022</h3>
                     <div class="carousel">
                         <figure class="carousel-item">
                             <img src="images/skiing-in-cortina-d-ampezzo.jpg" alt="Skiing in Cortina d'Ampezzo">
@@ -988,14 +1224,10 @@
                         </figure>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="section-header" onclick="toggleSection(this)">Yearly Misogis</div>
-            <div class="section-content">
-                <div class="item">
-                    <h3>2026: Complete a sprint triathlon in 1 hour &amp; 30 minutes (failed)</h3>
+                </section>
+                <section class="panel" id="misogis" data-title="Yearly Misogis">
+                <div class="item dated">
+                    <h3><span class="yr">2026</span><span class="t">Complete a sprint triathlon in 1 hour &amp; 30 minutes (failed)</span></h3>
                     <div class="meta">August 23, 2026 &middot; SuperTri Chicago &middot; 1:37:26</div>
                     <p>I did my first triathlon. I finished in 1:37:26. My goal was 1:30:00, so I missed it by about 7 minutes.</p>
                     <p>Here is how each part went:</p>
@@ -1053,8 +1285,8 @@
                     <img src="https://i.imgur.com/4GAH7it.jpg" alt="Me after finishing my first triathlon" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
                     <p style="font-size: 0.9em; opacity: 0.7; margin-top: 8px;">Upright this time</p>
                 </div>
-                <div class="item">
-                    <h3>2025: Run a marathon (failed)</h3>
+                <div class="item dated">
+                    <h3><span class="yr">2025</span><span class="t">Run a marathon (failed)</span></h3>
                     <p>Mile 22 out of 26. I passed out.</p>
                     <p>Next thing I knew I was waking up to the medics restarting my heart on the way to the ER. Out of the corner of my eye I saw my fiancé trying to get in, but they wouldn't let her. Later found out she rode up front.</p>
                     <p>All I remember in that ambulance was asking the medics if I was going to die. They just wouldn't answer me. So I kept getting more and more scared.</p>
@@ -1066,82 +1298,9 @@
                     <img src="images/in-the-hospital-after-the-marathon.jpg" alt="In the hospital after the marathon" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
                     <p style="font-size: 0.9em; opacity: 0.7; margin-top: 8px;">I was on so many drugs in this</p>
                 </div>
-            </div>
-        </div>
+                </section>
+                <section class="panel" id="health" data-title="Health">
 
-        <div class="section" style="display: none;">
-            <div class="section-header" onclick="toggleSection(this)">Thoughts</div>
-            <div class="section-content">
-                <div class="item">
-                    <h3>Longer Ones</h3>
-                </div>
-                <div class="item">
-                    <h3><a href="javascript:void(0);" onclick="showWriteup('mom-test')">What "The Mom" Test Got Wrong</a></h3>
-                    <div class="meta">January 2026</div>
-                    <p>Stop asking for problems. Ask what they're trying to get done.</p>
-                </div>
-                <div class="item">
-                    <h3><a href="javascript:void(0);" onclick="showWriteup('onion')">Entrepreneurship is like an onion</a></h3>
-                    <div class="meta">January 2026</div>
-                    <p>Most people stay on the outside. The real problems are at the core.</p>
-                </div>
-                <div class="item">
-                    <h3><a href="javascript:void(0);" onclick="showWriteup('amsterdam')">How I closed a million-dollar deal with a stranger's charger</a></h3>
-                    <div class="meta">October 2025</div>
-                    <p>Three minutes left. No charger. Started running.</p>
-                </div>
-                <div class="item">
-                    <h3><a href="javascript:void(0);" onclick="showWriteup('gamification')">Why gamification fails (and how to fix it)</a></h3>
-                    <div class="meta">March 2025</div>
-                    <p>Points and badges don't work. Here's what does.</p>
-                </div>
-                <div style="border-top: 1px solid #000; margin: 20px 0;"></div>
-                <div class="item">
-                    <h3>Strong Beliefs, Loosely Held :)</h3>
-                    <p>• Success is being excited to go to work and being excited to come home.</p>
-                    <p>• What product has a better moat than the QWERTY keyboard...</p>
-                    <p>• Every action humans take can be traced back to an incentive.</p>
-                    <p>• Figure out how to turn yourself into an API, where you give others something and they give you things in return.</p>
-                    <p>• People take 1k steps per day, doom-scroll, eat like shit, and then complain about being sad or feeling shitty.</p>
-                    <p>• Asking good questions is way more important than having the right answer.</p>
-                    <p>• Most people just want to seem cool and unique to others. What can help them with that?</p>
-                    <p>• Once you understand the incentives behind mainstream media, it becomes truly unwatchable.</p>
-                    <p>• 4,000 Weeks is by far the most insane framing for how short life is.</p>
-                    <p>• Your brain will find a problem to focus on. Choose your problems wisely.</p>
-                    <p>• Great founders have the shortest memory and are ignorant about the past.</p>
-                    <p>• Everything is negotiable besides death and taxes.</p>
-                    <p>• Toilets are made wrong.</p>
-                    <p>• Great performance in school is not correlated to success.</p>
-                    <p>• How fun are inside jokes? Like, so funny.</p>
-                    <p>• Industry lingo or buzzwords are a moat in itself, making it harder to break in or understand what's going on, which makes those ppl more valuable, especially in fucking finance. I never knew what they were saying & I doubt they did either.</p>
-                    <p>• Most of the entrepreneurial or business advice you hear / read on social media is the leftovers. The good ideas & true alpha aren't getting blasted online unfortunately.</p>
-                    <p>• Web3 was/is just being able to invest in private companies w/ less friction.</p>
-                    <p>• Most people aren't ok with not having an answer key or external validation on what they're doing, which is why 9-5 is so popular - it's easy to measure yourself & have your life pre-decided for you.</p>
-                    <p>• Wearing the same clothes every day isn't that big of a deal.</p>
-                    <p>• Ppl will believe anything they see.</p>
-                    <p>• Very few ppl have the power to decide what ppl see.</p>
-                    <p>• Burnout is fake - it just means they want to quit or they don't like what they're doing.</p>
-                    <p>• The constant stream of others' successes ("look at my life, look where I am") makes younger people feel worse by comparison & is likely one of the causes of rising anxiety / depression rates in Gen Z.</p>
-                    <p>• Gen Z has a recall problem.</p>
-                    <p>• Most times in life, the real strategy is simply: we're gonna figure it out. But most people judge this as a moment in time or think the decision is final.</p>
-                    <p>• Most people borrow their desires from others.</p>
-                    <p>• News, sports, media are mostly about mining your attention for ad revenue, and they're very good at it. Don't get too trapped in this or else you'll become the product :0</p>
-                </div>
-            </div>
-        </div>
-
-        <div id="writeup-page" style="display: none;">
-            <div style="max-width: 700px; margin: 0 auto; padding: 60px 20px;">
-                <div style="margin-bottom: 30px;">
-                    <a href="javascript:void(0);" onclick="closeWriteup()" style="color: #0000EE; text-decoration: underline;">← Back</a>
-                </div>
-                <div id="writeup-content"></div>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="section-header" onclick="toggleSection(this)">Health</div>
-            <div class="section-content">
                 <div class="item">
                     <p>I'm currently around 170 lbs at 5'11 and have a biological age of around 16-19 years old (by Function Health).</p>
                     <img src="images/function-health-biological-age.jpg" alt="Function Health biological age" style="width: 100%; max-width: 320px; border-radius: 8px; margin: 15px 0 20px 0; display: block;">
@@ -1165,28 +1324,9 @@
                     <p>• Night walks</p>
                     <p>• Sauna before bed</p>
                 </div>
-            </div>
-        </div>
+                </section>
+                <section class="panel" id="travel" data-title="Travel Itineraries">
 
-        <div class="section">
-            <div class="section-header" onclick="toggleSection(this)">Letters from &ldquo;Uncle Sam&rdquo;</div>
-            <div class="section-content">
-                <div class="item">
-                    <h3>My newsletter</h3>
-                    <p>A few times a month, I sit down with a green tea from <a href="https://www.japanteastudio108.com/" target="_blank" rel="noopener noreferrer">Japanese Tea Studio 108</a> and write my nephew a letter about living a .01% life. These are those letters.</p>
-                    <p>You can subscribe <a href="https://lettersfromunclesam.beehiiv.com/" target="_blank" rel="noopener noreferrer">here</a>.</p>
-                </div>
-                <div class="item">
-                    <h3>The letters so far</h3>
-                    <p><a href="https://lettersfromunclesam.beehiiv.com/p/breaking-bad-habits-1" target="_blank" rel="noopener noreferrer">the dumb-simple reason you can't quit your bad habit (#1)</a></p>
-                    <p><a href="https://lettersfromunclesam.beehiiv.com/p/stop-living-on-autopilot-2" target="_blank" rel="noopener noreferrer">brain surgeon's advice on how to stop living on autopilot (#2)</a></p>
-                </div>
-            </div>
-        </div>
-
-        <div class="section">
-            <div class="section-header" onclick="toggleSection(this)">Travel Itineraries</div>
-            <div class="section-content">
                 <div class="item">
                     <h3>Itineraries I've Collected (not all mine)</h3>
                     <p>• <a href="https://docs.google.com/document/d/1Z9MCTBITcrkYxA93fY-0gQOaGuNrELZeuk8m86bK1R4/edit?tab=t.0#heading=h.h90b8rz4d607" target="_blank">NYC</a></p>
@@ -1197,12 +1337,9 @@
                     <p>• <a href="https://docs.google.com/spreadsheets/d/1rmn6IudGecEu5xBSrvw51ewBQuDw6Yj3s43iPhM4yFQ/edit?usp=sharing" target="_blank">Greece/Croatia</a></p>
                     <p>• <a href="https://docs.google.com/spreadsheets/d/1FuLAtibzbmx_QGCq76B_yue_ZZtoGjebDYbNp4s7RV8/edit?usp=sharing" target="_blank">Scandinavia (Tromso, Stockholm, Copenhagen)</a></p>
                 </div>
-            </div>
-        </div>
+                </section>
+                <section class="panel" id="ideas" data-title="Ideas You Should Steal">
 
-        <div class="section">
-            <div class="section-header" onclick="toggleSection(this)">Ideas You Should Steal</div>
-            <div class="section-content">
                 <div class="item">
                     <h3>Some of my favorites</h3>
                     <p>• Fix the seagrass issue in the ocean.</p>
@@ -1442,9 +1579,107 @@
                     <p>• Backflow preventer compliance coordinator - cities mandate annual inspections for commercial buildings. You don't do the plumbing, just handle scheduling and paperwork. City does your sales by sending threatening letters.</p>
                     <p>• Mock surveyor / accreditation consultant for nursing homes - they're terrified of surprise state inspections. Sell quarterly "audit prep" visits with checklists. You're selling peace of mind against being shut down.</p>
                 </div>
+                </section>
+                </div>
+        </div>
+
+        <div class="composer">
+            <div class="composer-inner">
+                <div class="chips" aria-label="Suggested questions">
+                    <button type="button" data-panel="work" data-a="every w2 I&#x27;ve had and what I shipped">what do you do</button>
+                    <button type="button" data-panel="projects" data-a="stuff I started myself">what have you built</button>
+                    <button type="button" data-panel="adventures" data-a="stuff I&#x27;ve crossed off my f*ck it list">best adventures</button>
+                    <button type="button" data-panel="misogis" data-a="one hard thing a year. 0 for 2 so far">whats a misogi</button>
+                    <button type="button" data-panel="health" data-a="keeping it simple">how do you stay healthy</button>
+                    <button type="button" data-panel="travel" data-a="itineraries I&#x27;ve collected (not all mine)">travel recs</button>
+                    <button type="button" data-panel="ideas" data-a="steal these">startup ideas</button>
+                    <button type="button" data-panel="contact" data-a="email me &lt;a href=&quot;https://mail.google.com/mail/?view=cm&amp;amp;fs=1&amp;amp;to=hisamfarber@gmail.com&amp;amp;su=Hey%20Sam&amp;amp;body=Hey%2C%20it%27s%20Sam.%20If%20you%20decided%20to%20click%20this%20button%2C%20it%20means%20something%20I%20wrote%20resonated%20with%20you!%0D%0A%0D%0AI&amp;#x27;m%20glad%20using%20Cursor%20to%20build%20this%20wasn&amp;#x27;t%20a%20complete%20waste%20of%20time%20%3A)%0D%0A%0D%0AExcited%20to%20meet%20you!%0D%0A%0D%0A--&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;here&lt;/a&gt; or find me on &lt;a href=&quot;https://www.linkedin.com/in/samuel-farber&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;linkedin&lt;/a&gt;">how do i reach you</button>
+                </div>
+                <form class="entry" id="entry" autocomplete="off">
+                    <button type="button" class="plus" id="plus" aria-label="Show suggestions">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </button>
+                    <label class="field">
+                        <input id="ask" type="text" enterkeyhint="send" placeholder="text me" aria-label="Ask Sam a question">
+                        <button type="submit" class="send" id="send" aria-label="Send" disabled>
+                            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </label>
+                </form>
             </div>
         </div>
-            </main>
+
+
+
+        <div class="section" style="display: none;">
+            <div class="section-header" onclick="toggleSection(this)">Thoughts</div>
+            <div class="section-content">
+                <div class="item">
+                    <h3>Longer Ones</h3>
+                </div>
+                <div class="item">
+                    <h3><a href="javascript:void(0);" onclick="showWriteup('mom-test')">What "The Mom" Test Got Wrong</a></h3>
+                    <div class="meta">January 2026</div>
+                    <p>Stop asking for problems. Ask what they're trying to get done.</p>
+                </div>
+                <div class="item">
+                    <h3><a href="javascript:void(0);" onclick="showWriteup('onion')">Entrepreneurship is like an onion</a></h3>
+                    <div class="meta">January 2026</div>
+                    <p>Most people stay on the outside. The real problems are at the core.</p>
+                </div>
+                <div class="item">
+                    <h3><a href="javascript:void(0);" onclick="showWriteup('amsterdam')">How I closed a million-dollar deal with a stranger's charger</a></h3>
+                    <div class="meta">October 2025</div>
+                    <p>Three minutes left. No charger. Started running.</p>
+                </div>
+                <div class="item">
+                    <h3><a href="javascript:void(0);" onclick="showWriteup('gamification')">Why gamification fails (and how to fix it)</a></h3>
+                    <div class="meta">March 2025</div>
+                    <p>Points and badges don't work. Here's what does.</p>
+                </div>
+                <div style="border-top: 1px solid #000; margin: 20px 0;"></div>
+                <div class="item">
+                    <h3>Strong Beliefs, Loosely Held :)</h3>
+                    <p>• Success is being excited to go to work and being excited to come home.</p>
+                    <p>• What product has a better moat than the QWERTY keyboard...</p>
+                    <p>• Every action humans take can be traced back to an incentive.</p>
+                    <p>• Figure out how to turn yourself into an API, where you give others something and they give you things in return.</p>
+                    <p>• People take 1k steps per day, doom-scroll, eat like shit, and then complain about being sad or feeling shitty.</p>
+                    <p>• Asking good questions is way more important than having the right answer.</p>
+                    <p>• Most people just want to seem cool and unique to others. What can help them with that?</p>
+                    <p>• Once you understand the incentives behind mainstream media, it becomes truly unwatchable.</p>
+                    <p>• 4,000 Weeks is by far the most insane framing for how short life is.</p>
+                    <p>• Your brain will find a problem to focus on. Choose your problems wisely.</p>
+                    <p>• Great founders have the shortest memory and are ignorant about the past.</p>
+                    <p>• Everything is negotiable besides death and taxes.</p>
+                    <p>• Toilets are made wrong.</p>
+                    <p>• Great performance in school is not correlated to success.</p>
+                    <p>• How fun are inside jokes? Like, so funny.</p>
+                    <p>• Industry lingo or buzzwords are a moat in itself, making it harder to break in or understand what's going on, which makes those ppl more valuable, especially in fucking finance. I never knew what they were saying & I doubt they did either.</p>
+                    <p>• Most of the entrepreneurial or business advice you hear / read on social media is the leftovers. The good ideas & true alpha aren't getting blasted online unfortunately.</p>
+                    <p>• Web3 was/is just being able to invest in private companies w/ less friction.</p>
+                    <p>• Most people aren't ok with not having an answer key or external validation on what they're doing, which is why 9-5 is so popular - it's easy to measure yourself & have your life pre-decided for you.</p>
+                    <p>• Wearing the same clothes every day isn't that big of a deal.</p>
+                    <p>• Ppl will believe anything they see.</p>
+                    <p>• Very few ppl have the power to decide what ppl see.</p>
+                    <p>• Burnout is fake - it just means they want to quit or they don't like what they're doing.</p>
+                    <p>• The constant stream of others' successes ("look at my life, look where I am") makes younger people feel worse by comparison & is likely one of the causes of rising anxiety / depression rates in Gen Z.</p>
+                    <p>• Gen Z has a recall problem.</p>
+                    <p>• Most times in life, the real strategy is simply: we're gonna figure it out. But most people judge this as a moment in time or think the decision is final.</p>
+                    <p>• Most people borrow their desires from others.</p>
+                    <p>• News, sports, media are mostly about mining your attention for ad revenue, and they're very good at it. Don't get too trapped in this or else you'll become the product :0</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="writeup-page" style="display: none;">
+            <div style="max-width: 700px; margin: 0 auto; padding: 60px 20px;">
+                <div style="margin-bottom: 30px;">
+                    <a href="javascript:void(0);" onclick="closeWriteup()" style="color: #0000EE; text-decoration: underline;">← Back</a>
+                </div>
+                <div id="writeup-content"></div>
+            </div>
+        </div>
     </div>
 
     <div id="writeup-gamification" class="writeup-page">
@@ -1668,12 +1903,201 @@
     </div>
 
     <script>
-        function toggleSection(header) {
-            const content = header.nextElementSibling;
-            
-            header.classList.toggle('active');
-            content.classList.toggle('active');
-        }
+        (function() {
+            const root = document.documentElement;
+            root.classList.remove('no-js');
+            root.classList.add('js');
+
+            const thread = document.getElementById('thread');
+            const row = document.querySelector('.chips');
+            const chips = Array.from(row.querySelectorAll('button'));
+            const form = document.getElementById('entry');
+            const input = document.getElementById('ask');
+            const send = document.getElementById('send');
+            const head = document.querySelector('.chat-head');
+            const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const wait = function(ms) { return new Promise(function(r) { setTimeout(r, calm ? 0 : ms); }); };
+            let busy = false;
+
+            const now = new Date();
+            document.getElementById('stamp').innerHTML = '<b>Today</b> ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+            // what people might type, mapped to an answer
+            const TOPICS = {
+                work: ['work', 'job', 'w2', 'career', 'resume', 'experience', 'do you do', 'morgan', 'jpm', 'shaan', 'userevidence', 'boldvoice', 'gallagher', 'kunduz'],
+                projects: ['built', 'build', 'project', 'zealot', 'start', 'company', 'twillow', 'etsy', 'tiktok', 'record', 'guinness', 'balloon', 'madden', 'football', 'side'],
+                adventures: ['adventure', 'fun', 'wedding', 'photo', 'pics', 'trips', 'f*ck'],
+                misogis: ['misogi', 'triathlon', 'marathon', 'challenge', 'race'],
+                health: ['health', 'fit', 'workout', 'gym', 'diet', 'eat', 'sleep', 'swim', 'bio'],
+                travel: ['travel', 'itiner', 'recs', 'city', 'cities', 'visit', 'trip', 'go to'],
+                ideas: ['idea', 'steal', 'startup idea'],
+                contact: ['email', 'contact', 'reach', 'hire', 'talk', 'linkedin', 'meet', 'call', 'dm', 'hi', 'hey', 'hello']
+            };
+
+            function route(text) {
+                const t = ' ' + text.toLowerCase() + ' ';
+                let best = null, score = 0;
+                Object.keys(TOPICS).forEach(function(id) {
+                    TOPICS[id].forEach(function(k) {
+                        const hit = k.length <= 3 ? new RegExp('\\b' + k.replace('*', '\\*') + '\\b').test(t) : t.indexOf(k) !== -1;
+                        if (hit && k.length > score) { best = id; score = k.length; }
+                    });
+                });
+                return best;
+            }
+
+            function add(el) {
+                el.classList.add('pop');
+                thread.appendChild(el);
+                return el;
+            }
+
+            function bubble(cls, html) {
+                const d = document.createElement('div');
+                d.className = 'msg ' + cls;
+                d.innerHTML = html;
+                return add(d);
+            }
+
+            function toBottom() {
+                window.scrollTo({ top: document.documentElement.scrollHeight, behavior: calm ? 'auto' : 'smooth' });
+            }
+
+            function scrollToEl(el) {
+                const top = el.getBoundingClientRect().top + window.scrollY - head.offsetHeight - 12;
+                window.scrollTo({ top: top, behavior: calm ? 'auto' : 'smooth' });
+            }
+
+            async function typing(ms) {
+                const t = document.createElement('div');
+                t.className = 'typing';
+                t.setAttribute('aria-label', 'Sam is typing');
+                t.innerHTML = '<i></i><i></i><i></i>';
+                add(t);
+                toBottom();
+                await wait(ms);
+                t.remove();
+            }
+
+            // keep answers scannable: first lines visible, the rest behind "more"
+            function compact(panel) {
+                panel.querySelectorAll('.item').forEach(function(item) {
+                    const paras = Array.from(item.children).filter(function(el) { return el.tagName === 'P'; });
+                    if (!paras.length) return;
+                    const bullets = paras.filter(function(el) { return el.textContent.trim().charAt(0) === '•'; }).length > 2;
+                    const keep = Math.min(bullets ? 3 : 1, paras.length);
+                    const extra = paras.slice(keep);
+                    const long = !bullets && paras[0].textContent.length > 170;
+                    if (!extra.length && !long) return;
+                    if (long) paras[0].classList.add('clamp');
+                    extra.forEach(function(el) { el.hidden = true; });
+                    const more = document.createElement('button');
+                    more.type = 'button';
+                    more.className = 'more';
+                    more.textContent = bullets ? extra.length + ' more' : 'more';
+                    paras[keep - 1].after(more);
+                    more.addEventListener('click', function() {
+                        paras[0].classList.remove('clamp');
+                        extra.forEach(function(el) { el.hidden = false; });
+                        more.remove();
+                    });
+                });
+            }
+
+            function edge() { row.classList.toggle('end', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4); }
+
+            async function converse(question, id) {
+                if (busy) return;
+                busy = true;
+
+                const old = thread.querySelector('.delivered');
+                if (old) old.remove();
+                const q = bubble('me', '');
+                q.textContent = question;
+                const receipt = document.createElement('div');
+                receipt.className = 'delivered';
+                receipt.textContent = 'Delivered';
+                thread.appendChild(receipt);
+                toBottom();
+
+                await wait(250);
+                receipt.textContent = 'Read ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+                await typing(600);
+
+                const chip = id && chips.find(function(c) { return c.dataset.panel === id; });
+                if (!chip) {
+                    bubble('them', 'haha no clue. tap one of these');
+                    row.scrollLeft = 0;
+                    toBottom();
+                    busy = false;
+                    return;
+                }
+
+                const panel = document.getElementById(id);
+                if (panel && panel.closest(".card")) {
+                    bubble('them', 'already sent that one');
+                    busy = false;
+                    scrollToEl(panel.closest('.card'));
+                    return;
+                }
+
+                bubble('them', chip.dataset.a);
+                if (panel) {
+                    compact(panel);
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.appendChild(panel);
+                    add(card);
+                }
+                chip.hidden = true;
+                row.scrollLeft = 0;
+                edge();
+
+                history.replaceState(null, '', '#' + id);
+                scrollToEl(q);
+                busy = false;
+            }
+
+            chips.forEach(function(btn) {
+                btn.addEventListener('click', function() { converse(btn.textContent, btn.dataset.panel); });
+            });
+
+            input.addEventListener('input', function() { send.disabled = !input.value.trim(); });
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const text = input.value.trim();
+                if (!text || busy) return;
+                input.value = '';
+                send.disabled = true;
+                converse(text, route(text));
+            });
+
+            document.getElementById('plus').addEventListener('click', function() {
+                chips.forEach(function(c) { c.hidden = false; });
+                row.scrollLeft = 0;
+                edge();
+            });
+
+            row.addEventListener('scroll', edge, { passive: true });
+            window.addEventListener('resize', edge);
+            edge();
+
+            // play the intro fast so people can start right away
+            const intro = Array.from(thread.querySelectorAll('.intro'));
+            intro.forEach(function(el) { el.remove(); });
+
+            (async function() {
+                busy = true;
+                for (let i = 0; i < intro.length; i++) {
+                    if (i > 0) await typing(380);
+                    add(intro[i]);
+                }
+                busy = false;
+                const deep = chips.find(function(c) { return c.dataset.panel === location.hash.slice(1); });
+                if (deep) converse(deep.textContent, deep.dataset.panel);
+            })();
+        })();
 
         function showWriteup(id) {
             document.getElementById('main-content').style.display = 'none';

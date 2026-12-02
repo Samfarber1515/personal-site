@@ -26,4 +26,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://samfarber.win/sitemap.xml
+Sitemap: https://samfarber.me/sitemap.xml
