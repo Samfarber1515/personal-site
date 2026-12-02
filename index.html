@@ -497,64 +497,13 @@
 
         .composer-inner { max-width: var(--col); margin: 0 auto; padding: 8px 0 8px; }
 
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            padding: 0 12px 8px;
-        }
 
-        @media (max-width: 600px) {
-            .chips {
-                -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
-                mask-image: linear-gradient(to right, #000 85%, transparent);
-            }
-        }
 
-        .chips.end { -webkit-mask-image: none; mask-image: none; }
-        .chips::-webkit-scrollbar { display: none; }
 
-        .chips button {
-            flex: none;
-            font: inherit;
-            font-size: 15px;
-            line-height: 20px;
-            letter-spacing: -0.01em;
-            color: var(--me);
-            background: #fff;
-            border: 0.5px solid rgba(0, 0, 0, 0.16);
-            border-radius: 999px;
-            padding: 7px 13px;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: transform 0.12s ease;
-        }
 
-        .chips button:active { transform: scale(0.95); }
 
-        @media (hover: hover) {
-            .chips button:hover { background: #f2f2f7; }
-        }
 
-        .entry { display: flex; align-items: center; gap: 8px; padding: 0 12px; }
-
-        .entry .plus {
-            flex: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 0;
-            background: #e5e5ea;
-            color: #6c6c70;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .entry .plus svg { width: 16px; height: 16px; }
+        
 
         .field {
             flex: 1;
@@ -597,7 +546,299 @@
         }
 
         .send svg { width: 14px; height: 14px; }
-        .send:disabled { opacity: 0; transform: scale(0.6); pointer-events: none; }
+
+        .apps[hidden], .backdrop[hidden], .details[hidden] { display: none; }
+
+        /* ---------- answer cards: clean list ---------- */
+        .card {
+            align-self: flex-start;
+            width: min(100%, 460px);
+            padding: 0 16px;
+            background: #fff;
+            border: 0.5px solid #d1d1d6;
+            border-radius: 18px;
+            line-height: 1.35;
+        }
+
+        .card .item { padding: 12px 0; border-top: 0.5px solid #e5e5ea; }
+        .card .item:first-child { border-top: 0; }
+        .card .item:last-child { padding-bottom: 12px; }
+        .card .item h3.year-head { font-size: 16px; line-height: 21px; }
+        .card .item h3 { font-size: 16px; line-height: 21px; margin-bottom: 2px; }
+        .card .item h3 .yr { font-size: 12px; line-height: 15px; margin-bottom: 1px; }
+        .card .item p.lead {
+            font-size: 14px;
+            line-height: 19px;
+            color: #3a3a3c;
+            margin: 2px 0 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card .shipped { background: none; padding: 0; margin: 4px 0 0; border-radius: 0; }
+        .card .shipped-label { display: none; }
+        .card .shipped li { font-size: 14px; line-height: 19px; color: #3a3a3c; padding-left: 18px; }
+        .card .shipped li + li { margin-top: 2px; }
+        .card .shipped li::before { left: 1px; top: 5px; width: 8px; height: 4px; }
+
+        .card .more { font-size: 14px; padding: 6px 0 0; margin: 0; }
+        .card .more::after { content: ' \203A'; }
+        .card .more[aria-expanded="true"]::after { content: ''; }
+
+        .card .rest { padding-top: 8px; font-size: 15px; }
+        .card .item > p { font-size: 15px; line-height: 20px; margin-bottom: 4px; }
+        .card .rest p { font-size: 15px; }
+        .card .rest img, .card .rest iframe, .card .rest video { max-height: 320px; width: auto; }
+        .card .panel-lead { display: none; }
+
+        .card-title { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: #8e8e93; padding: 12px 0 2px; }
+
+        .card.menu { padding: 0; }
+        .card.menu button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            padding: 11px 16px;
+            font: inherit;
+            text-align: left;
+            background: none;
+            border: 0;
+            border-top: 0.5px solid #e5e5ea;
+            cursor: pointer;
+            color: #000;
+        }
+        .card.menu button:first-child { border-top: 0; }
+        .card.menu button:active { background: #f2f2f7; }
+        @media (hover: hover) { .card.menu button:hover { background: #f7f7fa; } }
+        .card.menu b { display: block; font-size: 16px; line-height: 21px; font-weight: 600; }
+        .card.menu small { display: block; font-size: 13px; line-height: 17px; color: #8e8e93; }
+        .card.menu i { font-style: normal; font-size: 22px; color: #c7c7cc; }
+
+        .card .item.list > p, .card .item.list .rest > p {
+            margin: 0;
+            padding: 9px 0;
+            border-top: 0.5px solid #e5e5ea;
+            font-size: 15px;
+            line-height: 20px;
+        }
+        .card .item.list > h3 + p, .card .item.list > h3[hidden] + p { border-top: 0; }
+        .card .item.list .rest { padding-top: 0; }
+        .card .item.list > .more { padding-top: 9px; border-top: 0.5px solid #e5e5ea; width: 100%; text-align: left; }
+        .card p.link-row { padding: 0 !important; }
+        .card p.link-row a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 0;
+            color: #000;
+            font-size: 16px;
+            text-decoration: none;
+        }
+        .card p.link-row a::after { content: '\203A'; color: #c7c7cc; font-size: 22px; line-height: 1; }
+
+        @media (max-width: 600px) {
+            .card { width: 100%; }
+            .card .more { padding: 10px 0 2px; font-size: 15px; }
+            .card .item h3 { font-size: 17px; line-height: 22px; }
+        }
+
+
+        /* ---------- iMessage composer ---------- */
+        .who { background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+        .who:hover h1 { color: var(--me); }
+
+        .quicktype {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin: 0 8px 8px;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+        }
+
+        .quicktype:empty { display: none; }
+
+        .quicktype button {
+            font: inherit;
+            font-size: 15px;
+            line-height: 19px;
+            color: #000;
+            background: none;
+            border: 0;
+            padding: 9px 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .quicktype button + button { border-left: 0.5px solid #d1d1d6; }
+        .quicktype button:active { background: #e5e5ea; }
+        @media (hover: hover) { .quicktype button:hover { background: #f2f2f7; } }
+
+        .entry { display: flex; align-items: center; gap: 8px; padding: 0 8px; }
+
+        .plus {
+            flex: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 0;
+            background: #e9e9eb;
+            color: #8e8e93;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .plus svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+        .plus[aria-expanded="true"] { transform: rotate(45deg); }
+
+        .field { position: relative; }
+        .field .mic { flex: none; width: 13px; height: 18px; margin: 0 9px 0 4px; fill: none; stroke: #8e8e93; stroke-width: 1.6; stroke-linecap: round; }
+        .field .mic rect { fill: #8e8e93; stroke: none; }
+        .send[hidden] { display: none; }
+        .send svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* ---------- + menu ---------- */
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.55);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+        }
+
+        .backdrop.dim { background: rgba(0, 0, 0, 0.3); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+        .apps {
+            position: fixed;
+            z-index: 31;
+            left: max(12px, calc(50% - var(--col) / 2 + 12px));
+            bottom: calc(64px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .apps button {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font: inherit;
+            font-size: 19px;
+            line-height: 24px;
+            color: #000;
+            background: none;
+            border: 0;
+            padding: 5px 10px 5px 0;
+            cursor: pointer;
+            text-align: left;
+            animation: rise 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .apps button:nth-child(2) { animation-delay: 0.015s; }
+        .apps button:nth-child(3) { animation-delay: 0.03s; }
+        .apps button:nth-child(4) { animation-delay: 0.045s; }
+        .apps button:nth-child(5) { animation-delay: 0.06s; }
+        .apps button:nth-child(6) { animation-delay: 0.075s; }
+        .apps button:nth-child(7) { animation-delay: 0.09s; }
+        .apps button:nth-child(8) { animation-delay: 0.105s; }
+        .apps button:nth-child(9) { animation-delay: 0.12s; }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(10px) scale(0.96); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .apps button:focus-visible { outline: 2px solid var(--me); outline-offset: 2px; border-radius: 22px; }
+
+        .app-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+        }
+
+        .app-icon svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* ---------- contact details sheet ---------- */
+        .details {
+            position: fixed;
+            z-index: 31;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: min(100%, 520px);
+            max-height: 88vh;
+            overflow-y: auto;
+            background: #f2f2f7;
+            border-radius: 14px 14px 0 0;
+            padding: 8px 16px calc(24px + env(safe-area-inset-bottom));
+            text-align: center;
+            animation: sheet 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes sheet {
+            from { transform: translate(-50%, 40px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .details, .apps button { animation: none; }
+        }
+
+        .grabber { width: 36px; height: 5px; border-radius: 3px; background: #c7c7cc; margin: 0 auto 6px; }
+
+        .done {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font: inherit;
+            font-weight: 600;
+            color: var(--me);
+            background: none;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .details-pic { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-top: 18px; }
+        .details h2 { font-size: 26px; line-height: 32px; font-weight: 600; margin-top: 8px; letter-spacing: -0.02em; }
+        .details-sub { color: #6c6c70; font-size: 15px; margin-top: 2px; }
+
+        .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0 20px; }
+
+        .actions a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 10px 0 8px;
+            background: #fff;
+            border-radius: 12px;
+            color: var(--me);
+            font-size: 12px;
+            line-height: 14px;
+            text-decoration: none;
+        }
+
+        .actions svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+        .details-section { background: #fff; border-radius: 12px; padding: 12px; text-align: left; }
+        .details-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+        .details-head h3 { font-size: 17px; font-weight: 600; }
+        .details-head button { font: inherit; font-size: 15px; color: var(--me); background: none; border: 0; cursor: pointer; }
 
         /* writeups (hidden for now) */
         .writeup-page { display: none; }
@@ -610,15 +851,6 @@
             .card { padding: 2px 14px 14px; }
             .image-gallery, .carousel { margin: 10px -14px 6px; padding: 0 14px 2px; scroll-padding-left: 14px; }
             .carousel-item { width: 60vw; height: calc(60vw * 1.33); }
-            .chips {
-                display: grid;
-                grid-auto-flow: column;
-                grid-template-rows: auto auto;
-                grid-auto-columns: max-content;
-                justify-content: start;
-                padding-left: 12px;
-            }
-            .chips button[hidden] { display: none; }
         }
     </style>
 </head>
@@ -626,39 +858,19 @@
     <div id="main-content">
         <header class="chat-head">
             <div class="chat-head-inner">
-                <button type="button" class="back" aria-label="Back to top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
-                    <svg viewBox="0 0 13 22" aria-hidden="true"><path d="M11 2 2 11l9 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <div class="who">
-                    <img src="images/avatar.jpg" alt="Sam Farber" width="56" height="56">
+                <button type="button" class="who" id="who" aria-haspopup="dialog" aria-controls="details">
+                    <img src="images/avatar.jpg" alt="" width="56" height="56">
                     <h1>Sam Farber</h1>
-                </div>
-                <div class="social-icons">
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hisamfarber@gmail.com&su=Hey%20Sam&body=Hey%2C%20it%27s%20Sam.%20If%20you%20decided%20to%20click%20this%20button%2C%20it%20means%20something%20I%20wrote%20resonated%20with%20you!%0D%0A%0D%0AI'm%20glad%20using%20Cursor%20to%20build%20this%20wasn't%20a%20complete%20waste%20of%20time%20%3A)%0D%0A%0D%0AExcited%20to%20meet%20you!%0D%0A%0D%0A--" target="_blank" rel="noopener noreferrer" aria-label="Email" title="Email">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6zm2-.5v.33l8 5.33 8-5.33V5.5H4zm16 13V8.2l-7.45 4.97a1 1 0 0 1-1.1 0L4 8.2v10.3h16z"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/samuel-farber" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M4.98 3.5C3.34 3.5 2 4.84 2 6.48c0 1.64 1.34 2.98 2.98 2.98 1.63 0 2.97-1.34 2.97-2.98C7.95 4.84 6.61 3.5 4.98 3.5zM2.4 21h5.16V9.6H2.4V21zM9.6 9.6V21h5.16v-6.03c0-3.3 4.27-3.57 4.27 0V21H24v-7.44c0-7.08-8.1-6.82-9.24-3.34V9.6H9.6z"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.goodreads.com/friend/i?invite_token=NGVkNDFmODYtMmRiZi00Mzc1LThiOWUtYTg1ZGFhNjg2NGFl" target="_blank" rel="noopener noreferrer" aria-label="Goodreads" title="Goodreads">
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M6 3h10a3 3 0 0 1 3 3v13.5a1.5 1.5 0 0 1-2.56 1.06L12 16.12 7.56 20.56A1.5 1.5 0 0 1 5 19.5V6a3 3 0 0 1 3-3zm0 3v11.38l4-4a1.5 1.5 0 0 1 2.12 0l4 4V6H6z"/>
-                        </svg>
-                    </a>
-                </div>
+                </button>
             </div>
         </header>
 
         <main class="thread" id="thread" aria-live="polite">
             <div class="stamp" id="stamp"><b>Today</b></div>
-            <div class="msg them intro">hey I'm Sam</div>
-            <div class="msg them intro">sold my ai company zealot to userevidence last year</div>
-            <div class="msg them intro">also set a record</div>
-            <div class="msg photo them intro"><img src="https://i.imgur.com/g8ZUxKr.jpg" alt="My Guinness World Record attempt"></div>
+            <div class="msg them intro">hey I'm sam</div>
+            <div class="msg them intro">been building businesses since I was 6, still haven't figured out the lemonade recipe tho</div>
+            <div class="msg them intro">last year I sold my ai company to userevidence at 24, got married, moved to spain and set a world record</div>
+            <div class="msg them intro">now exploring ideas, getting serious about magic and trying to wake up without an alarm clock</div>
         </main>
 
         <div class="library">
@@ -735,25 +947,11 @@
                 </section>
                 <section class="panel" id="projects" data-title="Projects">
                 <div class="item dated">
-                    <h3><span class="yr">2026</span><span class="t">Guinness World Record Holder (pending official review)</span></h3>
-                    <p>On July 9, 2026, I set the fastest time ever recorded for walking 10 meters holding a balloon between the knees — 3.5 seconds, beating the previous record of 3.91 seconds held by Swedish TV host Rickard Sjöberg since November 2025. Evidence is currently under review by Guinness World Records.</p>
-                    <p>As seen on: <a href="https://www.yahoo.com/news/world/articles/watch-chicago-man-walks-balloon-164953182.html" target="_blank" rel="noopener noreferrer">Yahoo News</a>, <a href="https://abc7chicago.com/post/chicago-man-sam-farber-makes-world-record-attempt-fastest-10-meters-walked-holding-balloon-between-legs/19472965/" target="_blank" rel="noopener noreferrer">ABC7 Chicago</a></p>
-                    <div style="margin: 15px 0;">
-                        <img src="https://i.imgur.com/g8ZUxKr.jpg" alt="Sam Farber GWR attempt" style="width: 100%; max-width: 500px; border-radius: 8px;">
-                    </div>
-                    <p style="margin-top: 15px;">ABC news coverage:</p>
-                    <div style="margin: 10px 0; max-width: 640px;">
-                        <iframe src="https://abc7chicago.com/video/embed?pid=19472995" width="640" height="360" allowfullscreen frameborder="0" style="max-width: 100%;"></iframe>
-                    </div>
-                    <p style="margin-top: 15px;">Announcement:</p>
-                    <div style="max-width: 504px; margin: 10px 0;">
-                        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7471951632130260992?compact=1" height="399" width="504" frameborder="0" allowfullscreen="" title="Embedded post" style="max-width: 100%;"></iframe>
-                    </div>
+                    <h3><span class="yr">2026–Present</span><span class="t">Need a Stamp</span></h3>
+                    <p>building it now. <a href="https://needastamp.com" target="_blank" rel="noopener noreferrer">needastamp.com</a></p>
                 </div>
-                <div class="item dated">
-                    <h3><span class="yr">2025–Present</span><span class="t">Google Maps Influencer</span></h3>
-                    <p>Recognized by Google as a Level 5 Local Guide on Google Maps. Leveraging this to become the local Google Maps reviewer.</p>
-                    <a href="https://maps.app.goo.gl/RPmdrDriJDvjwRRx6?g_st=i" target="_blank" rel="noopener noreferrer">View my Google Maps profile</a>
+                <div class="item">
+                    <h3>Angel investing</h3>
                 </div>
                 <div class="item dated">
                     <h3><span class="yr">2023–2025</span><span class="t">CEO & Co-Founder, Zealot (Acquired by UserEvidence)</span></h3>
@@ -813,11 +1011,6 @@
                     <p>First tech startup where I tried to build the LinkedIn for sports professionals with an ex-NFL player.</p>
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2020</span><span class="t">Went viral on TikTok</span></h3>
-                    <p>Got curious about how to go viral on TikTok when it was just coming out and grew the account to 5M views & 10K+ followers in a year-ish. <a href="https://www.tiktok.com/@samuel.farber" target="_blank">@samuel.farber</a></p>
-                    <img src="images/tiktok-viral-content.png" alt="TikTok viral content - Uncle Sam (@samuel.farber) with 10K+ followers and 593.7K likes" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
-                </div>
-                <div class="item dated">
                     <h3><span class="yr">2020–Present</span><span class="t">Twillows, the #1 tweet tapestry store on Etsy</span></h3>
                     <p>I wanted to learn how to do marketing for DTC products and Etsy seemed easier since buyers were already there vs Shopify. Figured out how to use Etsy SEO to get to top search results by leveraging a different name, using a tagging hack I found, etc. to become the #1 seller of stuff with tweets on them. $100K in lifetime revenue so far.</p>
                     <p><a href="https://www.etsy.com/shop/TweetsOnThings?ref=shop_sugg_market" target="_blank">My Etsy store (TweetsOnThings)</a> - still running!</p>
@@ -827,22 +1020,50 @@
                     </div>
                 </div>
                 <div class="item dated">
+                    <h3><span class="yr">2019–2020</span><span class="t">Ran the #1 underground Madden gambling ring in the world</span></h3>
+                    <p>Connected the best Madden players in the world and took a hefty 50% cut on every game.</p>
+                    <img src="images/underground-madden-gambling-ring.jpg" alt="Underground Madden gambling ring" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2013</span><span class="t">Jailbreaking iPods for friends, flipping lifesavers for "pack paws" in middle school</span></h3>
+                </div>
+                </section>
+                <section class="panel" id="quests" data-title="Quests">
+                <div class="item dated">
+                    <h3><span class="yr">2026</span><span class="t">Guinness World Record Holder (pending official review)</span></h3>
+                    <p>On July 9, 2026, I set the fastest time ever recorded for walking 10 meters holding a balloon between the knees — 3.5 seconds, beating the previous record of 3.91 seconds held by Swedish TV host Rickard Sjöberg since November 2025. Evidence is currently under review by Guinness World Records.</p>
+                    <p>As seen on: <a href="https://www.yahoo.com/news/world/articles/watch-chicago-man-walks-balloon-164953182.html" target="_blank" rel="noopener noreferrer">Yahoo News</a>, <a href="https://abc7chicago.com/post/chicago-man-sam-farber-makes-world-record-attempt-fastest-10-meters-walked-holding-balloon-between-legs/19472965/" target="_blank" rel="noopener noreferrer">ABC7 Chicago</a></p>
+                    <div style="margin: 15px 0;">
+                        <img src="https://i.imgur.com/g8ZUxKr.jpg" alt="Sam Farber GWR attempt" style="width: 100%; max-width: 500px; border-radius: 8px;">
+                    </div>
+                    <p style="margin-top: 15px;">ABC news coverage:</p>
+                    <div style="margin: 10px 0; max-width: 640px;">
+                        <iframe src="https://abc7chicago.com/video/embed?pid=19472995" width="640" height="360" allowfullscreen frameborder="0" style="max-width: 100%;"></iframe>
+                    </div>
+                    <p style="margin-top: 15px;">Announcement:</p>
+                    <div style="max-width: 504px; margin: 10px 0;">
+                        <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7471951632130260992?compact=1" height="399" width="504" frameborder="0" allowfullscreen="" title="Embedded post" style="max-width: 100%;"></iframe>
+                    </div>
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2025–Present</span><span class="t">Google Maps Influencer</span></h3>
+                    <p>Recognized by Google as a Level 5 Local Guide on Google Maps. Leveraging this to become the local Google Maps reviewer.</p>
+                    <a href="https://maps.app.goo.gl/RPmdrDriJDvjwRRx6?g_st=i" target="_blank" rel="noopener noreferrer">View my Google Maps profile</a>
+                </div>
+                <div class="item dated">
+                    <h3><span class="yr">2020</span><span class="t">Went viral on TikTok</span></h3>
+                    <p>Got curious about how to go viral on TikTok when it was just coming out and grew the account to 5M views & 10K+ followers in a year-ish. <a href="https://www.tiktok.com/@samuel.farber" target="_blank">@samuel.farber</a></p>
+                    <img src="images/tiktok-viral-content.png" alt="TikTok viral content - Uncle Sam (@samuel.farber) with 10K+ followers and 593.7K likes" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
+                </div>
+                <div class="item dated">
                     <h3><span class="yr">2019–2022</span><span class="t">Ex-D1 Athlete, Butler Football</span></h3>
                     <p>No, this isn't an error. Never stepped on the field lol. Amidst a labrum injury and also not being good enough I guess.</p>
                     <p><a href="https://www.espn.com/college-football/player/_/id/4573920/sam-farber" target="_blank">My ESPN profile (complete with no stats)</a></p>
                     <img src="images/butler-football.png" alt="Butler Football roster page: Sam Farber, #18 WR" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2019–2020</span><span class="t">Ran the #1 underground Madden gambling ring in the world</span></h3>
-                    <p>Connected the best Madden players in the world and took a hefty 50% cut on every game.</p>
-                    <img src="images/underground-madden-gambling-ring.jpg" alt="Underground Madden gambling ring" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
-                </div>
-                <div class="item dated">
                     <h3><span class="yr">2014</span><span class="t">Tried to file a world record for the smallest pencil LOL</span></h3>
                     <img src="images/world-record-pencil-attempt.jpg" alt="World record pencil attempt" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
-                </div>
-                <div class="item dated">
-                    <h3><span class="yr">2013</span><span class="t">Jailbreaking iPods for friends, flipping lifesavers for "pack paws" in middle school</span></h3>
                 </div>
                 <div class="item dated">
                     <h3><span class="yr">2007</span><span class="t">Unlimited money glitch</span></h3>
@@ -1585,29 +1806,58 @@
 
         <div class="composer">
             <div class="composer-inner">
-                <div class="chips" aria-label="Suggested questions">
-                    <button type="button" data-panel="work" data-a="every w2 I&#x27;ve had and what I shipped">what do you do</button>
-                    <button type="button" data-panel="projects" data-a="stuff I started myself">what have you built</button>
-                    <button type="button" data-panel="adventures" data-a="stuff I&#x27;ve crossed off my f*ck it list">best adventures</button>
-                    <button type="button" data-panel="misogis" data-a="one hard thing a year. 0 for 2 so far">whats a misogi</button>
-                    <button type="button" data-panel="health" data-a="keeping it simple">how do you stay healthy</button>
-                    <button type="button" data-panel="travel" data-a="itineraries I&#x27;ve collected (not all mine)">travel recs</button>
-                    <button type="button" data-panel="ideas" data-a="steal these">startup ideas</button>
-                    <button type="button" data-panel="contact" data-a="email me &lt;a href=&quot;https://mail.google.com/mail/?view=cm&amp;amp;fs=1&amp;amp;to=hisamfarber@gmail.com&amp;amp;su=Hey%20Sam&amp;amp;body=Hey%2C%20it%27s%20Sam.%20If%20you%20decided%20to%20click%20this%20button%2C%20it%20means%20something%20I%20wrote%20resonated%20with%20you!%0D%0A%0D%0AI&amp;#x27;m%20glad%20using%20Cursor%20to%20build%20this%20wasn&amp;#x27;t%20a%20complete%20waste%20of%20time%20%3A)%0D%0A%0D%0AExcited%20to%20meet%20you!%0D%0A%0D%0A--&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;here&lt;/a&gt; or find me on &lt;a href=&quot;https://www.linkedin.com/in/samuel-farber&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;linkedin&lt;/a&gt;">how do i reach you</button>
+                <div class="quicktype" id="quicktype" aria-label="Suggestions"></div>
+                <div class="topics" hidden>
+                    <button type="button" data-panel="work" data-q="what do you do" data-a="every w2 I&#x27;ve had and what I shipped">W2s I&#x27;ve had</button>
+                    <button type="button" data-panel="projects" data-q="what have you built" data-a="stuff I started myself">Projects I started</button>
+                    <button type="button" data-panel="quests" data-q="what quests have you done" data-a="random stuff I did just to see if I could">Quests</button>
+                    <button type="button" data-panel="adventures" data-q="best adventures" data-a="stuff I&#x27;ve crossed off my f*ck it list">Adventures</button>
+                    <button type="button" data-panel="misogis" data-q="whats a misogi" data-a="one hard thing a year. 0 for 2 so far">Misogis</button>
+                    <button type="button" data-panel="health" data-q="how do you stay healthy" data-a="keeping it simple">Health</button>
+                    <button type="button" data-panel="travel" data-q="travel recs" data-a="itineraries I&#x27;ve collected (not all mine)">Travel recs</button>
+                    <button type="button" data-panel="ideas" data-q="startup ideas" data-a="steal these">Startup ideas</button>
+                    <button type="button" data-panel="contact" data-q="how do i reach you" data-a="email me &lt;a href=&quot;https://mail.google.com/mail/?view=cm&amp;amp;fs=1&amp;amp;to=hisamfarber@gmail.com&amp;amp;su=Hey%20Sam&amp;amp;body=Hey%2C%20it%27s%20Sam.%20If%20you%20decided%20to%20click%20this%20button%2C%20it%20means%20something%20I%20wrote%20resonated%20with%20you!%0D%0A%0D%0AI&amp;#x27;m%20glad%20using%20Cursor%20to%20build%20this%20wasn&amp;#x27;t%20a%20complete%20waste%20of%20time%20%3A)%0D%0A%0D%0AExcited%20to%20meet%20you!%0D%0A%0D%0A--&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;here&lt;/a&gt; or find me on &lt;a href=&quot;https://www.linkedin.com/in/samuel-farber&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;linkedin&lt;/a&gt;">Contact me</button>
                 </div>
                 <form class="entry" id="entry" autocomplete="off">
-                    <button type="button" class="plus" id="plus" aria-label="Show suggestions">
-                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <button type="button" class="plus" id="plus" aria-label="More" aria-haspopup="menu" aria-expanded="false" aria-controls="apps">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>
                     </button>
                     <label class="field">
-                        <input id="ask" type="text" enterkeyhint="send" placeholder="text me" aria-label="Ask Sam a question">
-                        <button type="submit" class="send" id="send" aria-label="Send" disabled>
-                            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <input id="ask" type="text" enterkeyhint="send" placeholder="iMessage" aria-label="Text Sam">
+                        <svg class="mic" viewBox="0 0 16 22" aria-hidden="true"><rect x="5" y="1.5" width="6" height="11" rx="3"/><path d="M2 10a6 6 0 0 0 12 0M8 16v4"/></svg>
+                        <button type="submit" class="send" id="send" aria-label="Send" hidden>
+                            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5"/></svg>
                         </button>
                     </label>
                 </form>
             </div>
         </div>
+
+        <div class="backdrop" id="backdrop" hidden></div>
+
+        <div class="apps" id="apps" role="menu" aria-label="More" hidden>
+            <button type="button" role="menuitem" data-open="work"><span class="app-icon" style="background:#636366"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3"/></svg></span>Work</button>
+            <button type="button" role="menuitem" data-open="projects"><span class="app-icon" style="background:#5856d6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/></svg></span>Projects</button>
+            <button type="button" role="menuitem" data-open="quests"><span class="app-icon" style="background:#af52de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span>Quests</button>
+            <button type="button" role="menuitem" data-open="adventures"><span class="app-icon" style="background:#34c759"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg></span>Adventures</button>
+            <button type="button" role="menuitem" data-open="misogis"><span class="app-icon" style="background:#ff3b30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span>Misogis</button>
+            <button type="button" role="menuitem" data-open="health"><span class="app-icon" style="background:#ff2d55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>Health</button>
+            <button type="button" role="menuitem" data-open="travel"><span class="app-icon" style="background:#007aff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>Travel</button>
+            <button type="button" role="menuitem" data-open="ideas"><span class="app-icon" style="background:#ff9500"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></span>Ideas</button>
+            <button type="button" role="menuitem" data-open="contact"><span class="app-icon" style="background:#30b0c7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg></span>Contact</button>
+        </div>
+
+        <div class="details" id="details" role="dialog" aria-modal="true" aria-labelledby="details-name" hidden>
+            <div class="grabber" aria-hidden="true"></div>
+            <button type="button" class="done" id="done">Done</button>
+            <img class="details-pic" src="images/avatar.jpg" alt="Sam Farber" width="96" height="96">
+            <h2 id="details-name">Sam Farber</h2>
+            <p class="details-sub">building since I was 6</p>
+            <div class="actions">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hisamfarber@gmail.com&amp;su=Hey%20Sam&amp;body=Hey%2C%20it%27s%20Sam.%20If%20you%20decided%20to%20click%20this%20button%2C%20it%20means%20something%20I%20wrote%20resonated%20with%20you!%0D%0A%0D%0AI&#x27;m%20glad%20using%20Cursor%20to%20build%20this%20wasn&#x27;t%20a%20complete%20waste%20of%20time%20%3A)%0D%0A%0D%0AExcited%20to%20meet%20you!%0D%0A%0D%0A--" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg>mail</a>
+                <a href="https://www.linkedin.com/in/samuel-farber" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10v8M6 6.5v.01M10 18v-8M10 13.5c0-2 1.5-3.5 3.5-3.5S17 11.5 17 13.5V18"/></svg>linkedin</a>
+                <a href="https://www.goodreads.com/friend/i?invite_token=NGVkNDFmODYtMmRiZi00Mzc1LThiOWUtYTg1ZGFhNjg2NGFl" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg>books</a>
+            </div>        </div>
 
 
 
@@ -1909,28 +2159,33 @@
             root.classList.add('js');
 
             const thread = document.getElementById('thread');
-            const row = document.querySelector('.chips');
-            const chips = Array.from(row.querySelectorAll('button'));
+            const topics = Array.from(document.querySelectorAll('.topics button'));
+            const quick = document.getElementById('quicktype');
             const form = document.getElementById('entry');
             const input = document.getElementById('ask');
             const send = document.getElementById('send');
+            const mic = document.querySelector('.field .mic');
             const head = document.querySelector('.chat-head');
+            const plus = document.getElementById('plus');
+            const apps = document.getElementById('apps');
+            const details = document.getElementById('details');
+            const backdrop = document.getElementById('backdrop');
             const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const wait = function(ms) { return new Promise(function(r) { setTimeout(r, calm ? 0 : ms); }); };
+            const asked = new Set();
             let busy = false;
 
-            const now = new Date();
-            document.getElementById('stamp').innerHTML = '<b>Today</b> ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-
+            document.getElementById('stamp').innerHTML = '<b>Today</b> ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
             // what people might type, mapped to an answer
             const TOPICS = {
-                work: ['work', 'job', 'w2', 'career', 'resume', 'experience', 'do you do', 'morgan', 'jpm', 'shaan', 'userevidence', 'boldvoice', 'gallagher', 'kunduz'],
-                projects: ['built', 'build', 'project', 'zealot', 'start', 'company', 'twillow', 'etsy', 'tiktok', 'record', 'guinness', 'balloon', 'madden', 'football', 'side'],
-                adventures: ['adventure', 'fun', 'wedding', 'photo', 'pics', 'trips', 'f*ck'],
+                work: ['work', 'job', 'w2', 'career', 'resume', 'experience', 'do you do', 'morgan', 'jpm', 'shaan', 'userevidence', 'boldvoice', 'gallagher', 'kunduz', 'domino'],
+                projects: ['built', 'build', 'project', 'zealot', 'company', 'business', 'twillow', 'etsy', 'stamp', 'invest', 'angel', 'startup you', 'madden'],
+                quests: ['quest', 'record', 'guinness', 'balloon', 'tiktok', 'viral', 'football', 'butler', 'google maps', 'pencil', 'money glitch'],
+                adventures: ['adventure', 'fun', 'trips', 'f*ck'],
                 misogis: ['misogi', 'triathlon', 'marathon', 'challenge', 'race'],
-                health: ['health', 'fit', 'workout', 'gym', 'diet', 'eat', 'sleep', 'swim', 'bio'],
+                health: ['health', 'fit', 'workout', 'gym', 'diet', 'eat', 'sleep', 'swim'],
                 travel: ['travel', 'itiner', 'recs', 'city', 'cities', 'visit', 'trip', 'go to'],
-                ideas: ['idea', 'steal', 'startup idea'],
+                ideas: ['idea', 'steal'],
                 contact: ['email', 'contact', 'reach', 'hire', 'talk', 'linkedin', 'meet', 'call', 'dm', 'hi', 'hey', 'hello']
             };
 
@@ -1979,36 +2234,129 @@
                 t.remove();
             }
 
-            // keep answers scannable: first lines visible, the rest behind "more"
+            // one clean row per item: title, year, what shipped. story and pics behind a tap
             function compact(panel) {
                 panel.querySelectorAll('.item').forEach(function(item) {
-                    const paras = Array.from(item.children).filter(function(el) { return el.tagName === 'P'; });
-                    if (!paras.length) return;
-                    const bullets = paras.filter(function(el) { return el.textContent.trim().charAt(0) === '•'; }).length > 2;
-                    const keep = Math.min(bullets ? 3 : 1, paras.length);
-                    const extra = paras.slice(keep);
-                    const long = !bullets && paras[0].textContent.length > 170;
-                    if (!extra.length && !long) return;
-                    if (long) paras[0].classList.add('clamp');
-                    extra.forEach(function(el) { el.hidden = true; });
-                    const more = document.createElement('button');
-                    more.type = 'button';
-                    more.className = 'more';
-                    more.textContent = bullets ? extra.length + ' more' : 'more';
-                    paras[keep - 1].after(more);
-                    more.addEventListener('click', function() {
-                        paras[0].classList.remove('clamp');
-                        extra.forEach(function(el) { el.hidden = false; });
-                        more.remove();
+                    const h = item.querySelector('h3');
+                    if (h && panel.querySelectorAll('.item').length === 1) h.hidden = true;
+                    // lists (ideas, travel, habits): show the first few, rest behind "N more"
+                    const lines = Array.from(item.querySelectorAll(':scope > p')).filter(function(el) { return /^\s*[•·]/.test(el.textContent); });
+                    const ps = item.querySelectorAll(':scope > p').length;
+                    if (lines.length > 2 && lines.length >= ps * 0.6 && !item.querySelector('table, .meta')) {
+                        item.classList.add('list');
+                        lines.forEach(function(el) {
+                            const t = el.firstChild;
+                            if (t && t.nodeType === 3) t.textContent = t.textContent.replace(/^\s*[•·]\s*/, '');
+                            const only = el.querySelector('a');
+                            if (only && only.textContent.trim() === el.textContent.trim()) el.classList.add('link-row');
+                        });
+                        const extra = lines.slice(5);
+                        if (!extra.length) return;
+                        const more = document.createElement('div');
+                        more.className = 'rest';
+                        more.hidden = true;
+                        extra.forEach(function(el) { more.appendChild(el); });
+                        Array.from(item.children).forEach(function(el) {
+                            if (el !== h && lines.indexOf(el) === -1 && el.tagName !== 'P') more.appendChild(el);
+                        });
+                        item.appendChild(more);
+                        const b = document.createElement('button');
+                        b.type = 'button';
+                        b.className = 'more';
+                        b.textContent = extra.length + ' more';
+                        more.before(b);
+                        b.addEventListener('click', function() { more.hidden = false; b.remove(); });
+                        return;
+                    }
+                    const shipped = item.querySelector('.shipped');
+                    const kids = Array.from(item.children).filter(function(el) { return el !== h && el !== shipped; });
+                    // no shipped list: keep one short line so the row still says something
+                    let lead = null;
+                    if (!shipped) {
+                        lead = kids.find(function(el) { return el.tagName === 'P' && el.textContent.trim(); });
+                        if (lead) lead.classList.add('lead');
+                    }
+                    // a year of photos with no text: preview it from the captions
+                    if (!shipped && !lead) {
+                        const alts = Array.from(item.querySelectorAll('img[alt]')).map(function(i) { return i.alt.trim(); }).filter(Boolean);
+                        const pick = alts.filter(function(t, i) { return i % Math.max(1, Math.floor(alts.length / 4)) === 0; }).slice(0, 4);
+                        if (pick.length) {
+                            lead = document.createElement('p');
+                            lead.className = 'lead';
+                            lead.textContent = pick.join(', ');
+                            h.after(lead);
+                        }
+                    }
+                    const rest = kids.filter(function(el) { return el !== lead; });
+                    if (!rest.length) return;
+                    const box = document.createElement('div');
+                    box.className = 'rest';
+                    box.hidden = true;
+                    rest.forEach(function(el) { box.appendChild(el); });
+                    item.appendChild(box);
+                    const pics = box.querySelector('img, iframe, video');
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'more';
+                    b.setAttribute('aria-expanded', 'false');
+                    b.textContent = pics ? 'story + pics' : 'the story';
+                    box.before(b);
+                    b.addEventListener('click', function() {
+                        const open = box.hidden;
+                        box.hidden = !open;
+                        b.setAttribute('aria-expanded', String(open));
+                        b.textContent = open ? 'hide' : (pics ? 'story + pics' : 'the story');
                     });
                 });
             }
 
-            function edge() { row.classList.toggle('end', row.scrollLeft + row.clientWidth >= row.scrollWidth - 4); }
+            const SUBS = {
+                work: 'every job and what I shipped',
+                projects: 'stuff I built myself',
+                quests: 'random stuff I did to see if I could',
+                adventures: 'my f*ck it list',
+                misogis: 'one hard thing a year',
+                health: 'keeping it simple',
+                travel: 'trip guides, not all mine',
+                ideas: 'steal these',
+                contact: 'email or linkedin'
+            };
+
+            function label(t) { return t.textContent.trim(); }
+
+            // the list of everything on here, sent right after the intro
+            function menuCard() {
+                const card = document.createElement('div');
+                card.className = 'card menu';
+                topics.forEach(function(t) {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.innerHTML = '<span><b></b><small></small></span><i aria-hidden="true">\u203A</i>';
+                    b.querySelector('b').textContent = label(t);
+                    b.querySelector('small').textContent = SUBS[t.dataset.panel] || '';
+                    b.addEventListener('click', function() { converse(t.dataset.q, t.dataset.panel); });
+                    card.appendChild(b);
+                });
+                return add(card);
+            }
+
+            // three suggestions at a time, like the keyboard bar
+            function suggest() {
+                const next = topics.filter(function(t) { return !asked.has(t.dataset.panel); }).slice(0, 3);
+                quick.innerHTML = '';
+                next.forEach(function(t) {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.textContent = label(t);
+                    b.addEventListener('click', function() { converse(t.dataset.q, t.dataset.panel); });
+                    quick.appendChild(b);
+                });
+            }
 
             async function converse(question, id) {
                 if (busy) return;
                 busy = true;
+                closeAll();
 
                 const old = thread.querySelector('.delivered');
                 if (old) old.remove();
@@ -2024,64 +2372,97 @@
                 receipt.textContent = 'Read ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
                 await typing(600);
 
-                const chip = id && chips.find(function(c) { return c.dataset.panel === id; });
-                if (!chip) {
-                    bubble('them', 'haha no clue. tap one of these');
-                    row.scrollLeft = 0;
+                const topic = id && topics.find(function(t) { return t.dataset.panel === id; });
+                if (!topic) {
+                    bubble('them', 'haha no clue. try one of these');
                     toBottom();
                     busy = false;
                     return;
                 }
 
                 const panel = document.getElementById(id);
-                if (panel && panel.closest(".card")) {
+                if (panel && panel.closest('.card')) {
                     bubble('them', 'already sent that one');
                     busy = false;
                     scrollToEl(panel.closest('.card'));
                     return;
                 }
 
-                bubble('them', chip.dataset.a);
+                bubble('them', topic.dataset.a);
                 if (panel) {
                     compact(panel);
                     const card = document.createElement('div');
                     card.className = 'card';
+                    const ttl = document.createElement('div');
+                    ttl.className = 'card-title';
+                    ttl.textContent = label(topic);
+                    card.appendChild(ttl);
                     card.appendChild(panel);
                     add(card);
                 }
-                chip.hidden = true;
-                row.scrollLeft = 0;
-                edge();
+                asked.add(id);
+                suggest();
 
                 history.replaceState(null, '', '#' + id);
                 scrollToEl(q);
                 busy = false;
             }
 
-            chips.forEach(function(btn) {
-                btn.addEventListener('click', function() { converse(btn.textContent, btn.dataset.panel); });
+            // + menu and contact card
+            function closeAll() {
+                apps.hidden = true;
+                details.hidden = true;
+                backdrop.hidden = true;
+                backdrop.classList.remove('dim');
+                plus.setAttribute('aria-expanded', 'false');
+            }
+
+            plus.addEventListener('click', function() {
+                const open = apps.hidden;
+                closeAll();
+                if (open) {
+                    apps.hidden = false;
+                    backdrop.hidden = false;
+                    plus.setAttribute('aria-expanded', 'true');
+                    apps.querySelector('button').focus();
+                }
             });
 
-            input.addEventListener('input', function() { send.disabled = !input.value.trim(); });
+            apps.querySelectorAll('[data-open]').forEach(function(b) {
+                b.addEventListener('click', function() {
+                    const t = topics.find(function(x) { return x.dataset.panel === b.dataset.open; });
+                    if (t) converse(t.dataset.q, t.dataset.panel);
+                });
+            });
+
+            document.getElementById('who').addEventListener('click', function() {
+                closeAll();
+                details.hidden = false;
+                backdrop.hidden = false;
+                backdrop.classList.add('dim');
+                document.getElementById('done').focus();
+            });
+
+            document.getElementById('done').addEventListener('click', closeAll);
+            backdrop.addEventListener('click', closeAll);
+            document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAll(); });
+
+            // typing
+            input.addEventListener('input', function() {
+                const has = !!input.value.trim();
+                send.hidden = !has;
+                mic.style.display = has ? 'none' : '';
+            });
 
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
                 const text = input.value.trim();
                 if (!text || busy) return;
                 input.value = '';
-                send.disabled = true;
+                send.hidden = true;
+                mic.style.display = '';
                 converse(text, route(text));
             });
-
-            document.getElementById('plus').addEventListener('click', function() {
-                chips.forEach(function(c) { c.hidden = false; });
-                row.scrollLeft = 0;
-                edge();
-            });
-
-            row.addEventListener('scroll', edge, { passive: true });
-            window.addEventListener('resize', edge);
-            edge();
 
             // play the intro fast so people can start right away
             const intro = Array.from(thread.querySelectorAll('.intro'));
@@ -2093,9 +2474,13 @@
                     if (i > 0) await typing(380);
                     add(intro[i]);
                 }
+                await typing(380);
+                bubble('them', "here's everything on here. tap one");
+                menuCard();
                 busy = false;
-                const deep = chips.find(function(c) { return c.dataset.panel === location.hash.slice(1); });
-                if (deep) converse(deep.textContent, deep.dataset.panel);
+                suggest();
+                const deep = topics.find(function(t) { return t.dataset.panel === location.hash.slice(1); });
+                if (deep) converse(deep.dataset.q, deep.dataset.panel);
             })();
         })();
 
