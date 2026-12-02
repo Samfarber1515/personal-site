@@ -583,6 +583,19 @@
         .card .shipped li + li { margin-top: 2px; }
         .card .shipped li::before { left: 1px; top: 5px; width: 8px; height: 4px; }
 
+        .card .item.tap { position: relative; padding-right: 24px; cursor: pointer; }
+        .card .item.tap::after { content: '\203A'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 22px; color: #c7c7cc; }
+        .card .item.tap:focus-visible { outline: 2px solid var(--me); outline-offset: 4px; border-radius: 8px; }
+        @media (hover: hover) { .card .item.tap:hover h3 .t, .card .item.tap:hover h3:not(:has(.t)) { color: var(--me); } }
+
+        .details.story { text-align: left; background: #fff; max-height: 92vh; padding-left: 20px; padding-right: 20px; }
+        .details.story h2 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 18px 64px 14px 0; }
+        .story-body p { font-size: 17px; line-height: 25px; margin: 0 0 14px; }
+        .story-body img, .story-body video { display: block; max-width: 100%; height: auto; border-radius: 14px; margin: 0 0 14px; }
+        .story-body iframe { display: block; width: 100%; max-width: 100%; border: 0; border-radius: 14px; margin: 0 0 14px; }
+        .story-body iframe[width="640"] { height: auto; aspect-ratio: 16 / 9; }
+        .story-body ul { margin: 0 0 14px; padding-left: 20px; }
+
         .card .more { font-size: 14px; padding: 6px 0 0; margin: 0; }
         .card .more::after { content: ' \203A'; }
         .card .more[aria-expanded="true"]::after { content: ''; }
@@ -877,9 +890,6 @@
                 <div class="item dated">
                     <h3><span class="yr">2026–Present</span><span class="t">Need a Stamp</span></h3>
                     <p>building it now. <a href="https://needastamp.com" target="_blank" rel="noopener noreferrer">needastamp.com</a></p>
-                </div>
-                <div class="item">
-                    <h3>Angel investing</h3>
                 </div>
                 <div class="item dated">
                     <h3><span class="yr">2023–2025</span><span class="t">CEO & Co-Founder, Zealot (Acquired by UserEvidence)</span></h3>
@@ -1760,6 +1770,13 @@
 
         <div class="backdrop" id="backdrop" hidden></div>
 
+        <div class="details story" id="story" role="dialog" aria-modal="true" aria-labelledby="story-title" hidden>
+            <div class="grabber" aria-hidden="true"></div>
+            <button type="button" class="done" id="story-done">Done</button>
+            <h2 id="story-title"></h2>
+            <div class="story-body"></div>
+        </div>
+
         <div class="details" id="details" role="dialog" aria-modal="true" aria-labelledby="details-name" hidden>
             <div class="grabber" aria-hidden="true"></div>
             <button type="button" class="done" id="done">Done</button>
@@ -2080,6 +2097,10 @@
             const mic = document.querySelector('.field .mic');
             const head = document.querySelector('.chat-head');
             const details = document.getElementById('details');
+            const story = document.getElementById('story');
+            const storyTitle = document.getElementById('story-title');
+            const storyBody = story.querySelector('.story-body');
+            let lastRow = null;
             const backdrop = document.getElementById('backdrop');
             const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const wait = function(ms) { return new Promise(function(r) { setTimeout(r, calm ? 0 : ms); }); };
@@ -2193,6 +2214,7 @@
                         const pick = alts.filter(function(t, i) { return i % Math.max(1, Math.floor(alts.length / 4)) === 0; }).slice(0, 4);
                         if (pick.length) {
                             lead = document.createElement('p');
+                            lead.dataset.gen = '1';
                             lead.className = 'lead';
                             lead.textContent = pick.join(', ');
                             h.after(lead);
@@ -2205,20 +2227,28 @@
                     box.hidden = true;
                     rest.forEach(function(el) { box.appendChild(el); });
                     item.appendChild(box);
-                    const pics = box.querySelector('img, iframe, video');
-                    const b = document.createElement('button');
-                    b.type = 'button';
-                    b.className = 'more';
-                    b.setAttribute('aria-expanded', 'false');
-                    b.textContent = pics ? 'story + pics' : 'the story';
-                    box.before(b);
-                    b.addEventListener('click', function() {
-                        const open = box.hidden;
-                        box.hidden = !open;
-                        b.setAttribute('aria-expanded', String(open));
-                        b.textContent = open ? 'hide' : (pics ? 'story + pics' : 'the story');
-                    });
+                    // tap the row: the full story opens in a sheet
+                    item.classList.add('tap');
+                    item.tabIndex = 0;
+                    item.setAttribute('role', 'button');
+                    item.setAttribute('aria-haspopup', 'dialog');
+                    item.addEventListener('click', function(e) { if (!e.target.closest('a')) openStory(item, h, lead, box); });
+                    item.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStory(item, h, lead, box); } });
                 });
+            }
+
+            function openStory(item, h, lead, box) {
+                closeAll();
+                storyTitle.textContent = (h.querySelector('.t') || h).textContent.trim();
+                storyBody.innerHTML = '';
+                if (lead && !lead.dataset.gen) storyBody.appendChild(lead.cloneNode(true)).className = '';
+                Array.from(box.children).forEach(function(el) { storyBody.appendChild(el.cloneNode(true)); });
+                story.hidden = false;
+                story.scrollTop = 0;
+                backdrop.hidden = false;
+                backdrop.classList.add('dim');
+                lastRow = item;
+                document.getElementById('story-done').focus();
             }
 
             const SUBS = {
@@ -2322,6 +2352,11 @@
             // contact card
             function closeAll() {
                 details.hidden = true;
+                if (!story.hidden) {
+                    story.hidden = true;
+                    storyBody.innerHTML = '';
+                    if (lastRow) lastRow.focus({ preventScroll: true });
+                }
                 backdrop.hidden = true;
                 backdrop.classList.remove('dim');
             }
@@ -2335,6 +2370,7 @@
             });
 
             document.getElementById('done').addEventListener('click', closeAll);
+            document.getElementById('story-done').addEventListener('click', closeAll);
             backdrop.addEventListener('click', closeAll);
             document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAll(); });
 
