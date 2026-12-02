@@ -547,7 +547,7 @@
 
         .send svg { width: 14px; height: 14px; }
 
-        .apps[hidden], .backdrop[hidden], .details[hidden] { display: none; }
+        .backdrop[hidden], .details[hidden] { display: none; }
 
         /* ---------- answer cards: clean list ---------- */
         .card {
@@ -683,24 +683,6 @@
 
         .entry { display: flex; align-items: center; gap: 8px; padding: 0 8px; }
 
-        .plus {
-            flex: none;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 0;
-            background: #e9e9eb;
-            color: #8e8e93;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: transform 0.2s ease;
-        }
-
-        .plus svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-        .plus[aria-expanded="true"] { transform: rotate(45deg); }
-
         .field { position: relative; }
         .field .mic { flex: none; width: 13px; height: 18px; margin: 0 9px 0 4px; fill: none; stroke: #8e8e93; stroke-width: 1.6; stroke-linecap: round; }
         .field .mic rect { fill: #8e8e93; stroke: none; }
@@ -718,60 +700,6 @@
         }
 
         .backdrop.dim { background: rgba(0, 0, 0, 0.3); -webkit-backdrop-filter: none; backdrop-filter: none; }
-
-        .apps {
-            position: fixed;
-            z-index: 31;
-            left: max(12px, calc(50% - var(--col) / 2 + 12px));
-            bottom: calc(64px + env(safe-area-inset-bottom));
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .apps button {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            font: inherit;
-            font-size: 19px;
-            line-height: 24px;
-            color: #000;
-            background: none;
-            border: 0;
-            padding: 5px 10px 5px 0;
-            cursor: pointer;
-            text-align: left;
-            animation: rise 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        .apps button:nth-child(2) { animation-delay: 0.015s; }
-        .apps button:nth-child(3) { animation-delay: 0.03s; }
-        .apps button:nth-child(4) { animation-delay: 0.045s; }
-        .apps button:nth-child(5) { animation-delay: 0.06s; }
-        .apps button:nth-child(6) { animation-delay: 0.075s; }
-        .apps button:nth-child(7) { animation-delay: 0.09s; }
-        .apps button:nth-child(8) { animation-delay: 0.105s; }
-        .apps button:nth-child(9) { animation-delay: 0.12s; }
-
-        @keyframes rise {
-            from { opacity: 0; transform: translateY(10px) scale(0.96); }
-            to { opacity: 1; transform: none; }
-        }
-
-        .apps button:focus-visible { outline: 2px solid var(--me); outline-offset: 2px; border-radius: 22px; }
-
-        .app-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex: none;
-        }
-
-        .app-icon svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
         /* ---------- contact details sheet ---------- */
         .details {
@@ -796,7 +724,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .details, .apps button { animation: none; }
+            .details { animation: none; }
         }
 
         .grabber { width: 36px; height: 5px; border-radius: 3px; background: #c7c7cc; margin: 0 auto 6px; }
@@ -1819,9 +1747,6 @@
                     <button type="button" data-panel="contact" data-q="how do i reach you" data-a="email me &lt;a href=&quot;https://mail.google.com/mail/?view=cm&amp;amp;fs=1&amp;amp;to=hisamfarber@gmail.com&amp;amp;su=Hey%20Sam&amp;amp;body=Hey%2C%20it%27s%20Sam.%20If%20you%20decided%20to%20click%20this%20button%2C%20it%20means%20something%20I%20wrote%20resonated%20with%20you!%0D%0A%0D%0AI&amp;#x27;m%20glad%20using%20Cursor%20to%20build%20this%20wasn&amp;#x27;t%20a%20complete%20waste%20of%20time%20%3A)%0D%0A%0D%0AExcited%20to%20meet%20you!%0D%0A%0D%0A--&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;here&lt;/a&gt; or find me on &lt;a href=&quot;https://www.linkedin.com/in/samuel-farber&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;linkedin&lt;/a&gt;">Contact me</button>
                 </div>
                 <form class="entry" id="entry" autocomplete="off">
-                    <button type="button" class="plus" id="plus" aria-label="More" aria-haspopup="menu" aria-expanded="false" aria-controls="apps">
-                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>
-                    </button>
                     <label class="field">
                         <input id="ask" type="text" enterkeyhint="send" placeholder="iMessage" aria-label="Text Sam">
                         <svg class="mic" viewBox="0 0 16 22" aria-hidden="true"><rect x="5" y="1.5" width="6" height="11" rx="3"/><path d="M2 10a6 6 0 0 0 12 0M8 16v4"/></svg>
@@ -1834,18 +1759,6 @@
         </div>
 
         <div class="backdrop" id="backdrop" hidden></div>
-
-        <div class="apps" id="apps" role="menu" aria-label="More" hidden>
-            <button type="button" role="menuitem" data-open="work"><span class="app-icon" style="background:#636366"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3"/></svg></span>Work</button>
-            <button type="button" role="menuitem" data-open="projects"><span class="app-icon" style="background:#5856d6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/></svg></span>Projects</button>
-            <button type="button" role="menuitem" data-open="quests"><span class="app-icon" style="background:#af52de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></span>Quests</button>
-            <button type="button" role="menuitem" data-open="adventures"><span class="app-icon" style="background:#34c759"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-10 4 6 3-4 5 8z"/></svg></span>Adventures</button>
-            <button type="button" role="menuitem" data-open="misogis"><span class="app-icon" style="background:#ff3b30"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span>Misogis</button>
-            <button type="button" role="menuitem" data-open="health"><span class="app-icon" style="background:#ff2d55"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span>Health</button>
-            <button type="button" role="menuitem" data-open="travel"><span class="app-icon" style="background:#007aff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>Travel</button>
-            <button type="button" role="menuitem" data-open="ideas"><span class="app-icon" style="background:#ff9500"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></span>Ideas</button>
-            <button type="button" role="menuitem" data-open="contact"><span class="app-icon" style="background:#30b0c7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg></span>Contact</button>
-        </div>
 
         <div class="details" id="details" role="dialog" aria-modal="true" aria-labelledby="details-name" hidden>
             <div class="grabber" aria-hidden="true"></div>
@@ -2166,8 +2079,6 @@
             const send = document.getElementById('send');
             const mic = document.querySelector('.field .mic');
             const head = document.querySelector('.chat-head');
-            const plus = document.getElementById('plus');
-            const apps = document.getElementById('apps');
             const details = document.getElementById('details');
             const backdrop = document.getElementById('backdrop');
             const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2408,32 +2319,12 @@
                 busy = false;
             }
 
-            // + menu and contact card
+            // contact card
             function closeAll() {
-                apps.hidden = true;
                 details.hidden = true;
                 backdrop.hidden = true;
                 backdrop.classList.remove('dim');
-                plus.setAttribute('aria-expanded', 'false');
             }
-
-            plus.addEventListener('click', function() {
-                const open = apps.hidden;
-                closeAll();
-                if (open) {
-                    apps.hidden = false;
-                    backdrop.hidden = false;
-                    plus.setAttribute('aria-expanded', 'true');
-                    apps.querySelector('button').focus();
-                }
-            });
-
-            apps.querySelectorAll('[data-open]').forEach(function(b) {
-                b.addEventListener('click', function() {
-                    const t = topics.find(function(x) { return x.dataset.panel === b.dataset.open; });
-                    if (t) converse(t.dataset.q, t.dataset.panel);
-                });
-            });
 
             document.getElementById('who').addEventListener('click', function() {
                 closeAll();
@@ -2478,7 +2369,6 @@
                 bubble('them', "here's everything on here. tap one");
                 menuCard();
                 busy = false;
-                suggest();
                 const deep = topics.find(function(t) { return t.dataset.panel === location.hash.slice(1); });
                 if (deep) converse(deep.dataset.q, deep.dataset.panel);
             })();
