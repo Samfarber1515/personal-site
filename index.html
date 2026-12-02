@@ -577,11 +577,10 @@
             overflow: hidden;
         }
 
-        .card .shipped { background: none; padding: 0; margin: 4px 0 0; border-radius: 0; }
-        .card .shipped-label { display: none; }
-        .card .shipped li { font-size: 14px; line-height: 19px; color: #3a3a3c; padding-left: 18px; }
-        .card .shipped li + li { margin-top: 2px; }
-        .card .shipped li::before { left: 1px; top: 5px; width: 8px; height: 4px; }
+        .card .shipped { display: none; }
+        .story-body .shipped { background: none; padding: 0; margin: 0 0 16px; }
+        .story-body .shipped-label { display: none; }
+        .story-body .shipped li { font-size: 16px; line-height: 22px; }
 
         .card .item:has(> h3 > .logo) { padding-left: 48px; position: relative; }
         .card .item .logo { position: absolute; left: 0; top: 13px; width: 36px; height: 36px; border-radius: 9px; object-fit: cover; border: 0.5px solid #e5e5ea; background: #fff; }
@@ -2245,6 +2244,8 @@
                 closeAll();
                 storyTitle.textContent = (h.querySelector('.t') || h).textContent.trim();
                 storyBody.innerHTML = '';
+                const shipped = item.querySelector('.shipped');
+                if (shipped) storyBody.appendChild(shipped.cloneNode(true));
                 if (lead && !lead.dataset.gen) storyBody.appendChild(lead.cloneNode(true)).className = '';
                 Array.from(box.children).forEach(function(el) { storyBody.appendChild(el.cloneNode(true)); });
                 story.hidden = false;
