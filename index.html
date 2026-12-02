@@ -583,6 +583,10 @@
         .card .shipped li + li { margin-top: 2px; }
         .card .shipped li::before { left: 1px; top: 5px; width: 8px; height: 4px; }
 
+        .card .item:has(> h3 > .logo) { padding-left: 48px; position: relative; }
+        .card .item .logo { position: absolute; left: 0; top: 13px; width: 36px; height: 36px; border-radius: 9px; object-fit: cover; border: 0.5px solid #e5e5ea; background: #fff; }
+        .card .item .logo.emoji { display: flex; align-items: center; justify-content: center; font-size: 20px; background: #f2f2f7; }
+
         .card .item.tap { position: relative; padding-right: 24px; cursor: pointer; }
         .card .item.tap::after { content: '\203A'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 22px; color: #c7c7cc; }
         .card .item.tap:focus-visible { outline: 2px solid var(--me); outline-offset: 4px; border-radius: 8px; }
@@ -818,10 +822,10 @@
 
                 <section class="panel" id="work" data-title="W2s">
                 <div class="item dated">
-                    <h3><span class="yr">2025–Present</span><span class="t">GM, Advocacy at UserEvidence</span></h3>
+                    <h3><img class="logo" src="images/logos/userevidence.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2025–Present</span><span class="t">GM, Advocacy at UserEvidence</span></h3>
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2024</span><span class="t">Chief of Staff, Inevitable Outcomes</span></h3>
+                    <h3><img class="logo" src="images/logos/shaan-puri.jpg" alt="" width="36" height="36" loading="lazy"><span class="yr">2024</span><span class="t">Chief of Staff to Shaan Puri</span></h3>
                     <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Helped launch Workstreet</li><li>Helped launch 5 Tweet Tuesday</li><li>Helped launch somewhere.com</li><li>Projects for My First Million</li></ul></div>
                     <p>I was Shaan Puri's Chief of Staff, left to go full-time on Zealot.</p>
                     <p>Got the job after sending Shaan 50+ emails with ideas.</p>
@@ -843,46 +847,46 @@
 
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2023–2024</span><span class="t">Technology & Disruptive Commerce Analyst, J.P. Morgan</span></h3>
+                    <h3><img class="logo" src="images/logos/jpmorgan.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2023–2024</span><span class="t">Technology & Disruptive Commerce Analyst, J.P. Morgan</span></h3>
                     <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Venture debt for 5+ high-growth startups, $5M+ total</li><li>LBO model for a $75M buyout</li><li>Due diligence on 20+ deals</li></ul></div>
                     <p>Worked in even more spreadsheets.</p>
                     <img src="https://i.imgur.com/YKBypc2.jpg" alt="Pointing at my JPMorgan termination email" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2023</span><span class="t">Generalist Intern, Gateway X</span></h3>
+                    <h3><img class="logo" src="images/logos/gatewayx.jpg" alt="" width="36" height="36" loading="lazy"><span class="yr">2023</span><span class="t">Generalist Intern, Gateway X</span></h3>
                     <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Helped launch Bootstrapped Giants</li><li>Viral posts that reached millions</li><li>Jesse Pujji's "$1 billion venture studio" headline</li></ul></div>
                     <p>Helped launch Bootstrapped Giants, a fast-growing media company for founders. My job was to help start & scale multi-million dollar businesses. I wrote viral posts that reached millions and created Jesse Pujji's main headline: building a $1 billion venture studio. Check out the posts: <a href="https://x.com/jspujji/status/1732025605875441773" target="_blank">here</a> and <a href="https://x.com/jspujji/status/1734202008352022923" target="_blank">here</a></p>
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2022–2023</span><span class="t">Growth & Product, BoldVoice</span></h3>
+                    <h3><img class="logo" src="images/logos/boldvoice.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2022–2023</span><span class="t">Growth & Product, BoldVoice</span></h3>
                     <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Influencer campaign: thousands of downloads, campaign ROI up 150%</li><li>New subscription screen: opt-ins up 22%</li><li>Ambassador and customer advocacy program</li></ul></div>
                     <p>Helped grow BoldVoice through ambassadors and customer advocacy, which was voted one of the best apps in the world by Google in 2021.</p>
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2022</span><span class="t">Summer Analyst, J.P. Morgan</span></h3>
+                    <h3><img class="logo" src="images/logos/jpmorgan.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2022</span><span class="t">Summer Analyst, J.P. Morgan</span></h3>
                     <p>I cold emailed my way into a banking internship at J.P. Morgan, which has a 0.6%-0.7% acceptance rate.</p>
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2021–2022</span><span class="t">Growth & Product, Kunduz</span></h3>
+                    <h3><img class="logo" src="images/logos/kunduz.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2021–2022</span><span class="t">Growth & Product, Kunduz</span></h3>
                     <p>One of inc.com's 50 World-changing startups.</p>
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2021</span><span class="t">Summer Intern, Gallagher</span></h3>
+                    <h3><img class="logo" src="images/logos/gallagher.jpg" alt="" width="36" height="36" loading="lazy"><span class="yr">2021</span><span class="t">Summer Intern, Gallagher</span></h3>
                     <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Launch PR for the $30B Willis Towers Watson deal</li><li>A/B test reporting that lifted social shares 35%</li></ul></div>
                     <p>Got coffee & bagels for people.</p>
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2018–2020</span><span class="t">Delivery Driver, Domino's</span></h3>
+                    <h3><img class="logo" src="images/logos/dominos.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2018–2020</span><span class="t">Delivery Driver, Domino's</span></h3>
                     <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>50 pizzas to a high school every Monday night</li></ul></div>
                     <p>Every Monday night I got to deliver 50 pizzas to a local high school. I got a $50 tip every time. It was awesome.</p>
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2016</span><span class="t">Private Swim Lessons for Kids</span></h3>
+                    <h3><span class="logo emoji" aria-hidden="true">🏊</span><span class="yr">2016</span><span class="t">Private Swim Lessons for Kids</span></h3>
                     <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Kids who can swim</li></ul></div>
                     <p>Private swimming instructor. Helped teach kids how to swim. It also gave me one of my best "off-balance-sheet" wins: my high school only let seniors park, and you had to pay. Unless you were staff. So without asking, I just started parking in the staff lot - the best spot in a school with 5,000+ kids. I parked there for free until senior year, when a system update flagged me and I got reported to the dean.</p>
                 </div>
                 <div class="item dated">
-                    <h3><span class="yr">2012</span><span class="t">Washing dishes at my dad's restaurant</span></h3>
+                    <h3><span class="logo emoji" aria-hidden="true">🍽️</span><span class="yr">2012</span><span class="t">Washing dishes at my dad's restaurant</span></h3>
                     <p>Learned I never wanted to trade time for money.</p>
                 </div>
                 </section>
