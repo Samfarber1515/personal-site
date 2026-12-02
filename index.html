@@ -2206,13 +2206,15 @@
                     const shipped = item.querySelector('.shipped');
                     const kids = Array.from(item.children).filter(function(el) { return el !== h && el !== shipped; });
                     // no shipped list: keep one short line so the row still says something
+                    // W2s: title only, everything else in the sheet
+                    const bare = panel.id === 'work';
                     let lead = null;
-                    if (!shipped) {
+                    if (!shipped && !bare) {
                         lead = kids.find(function(el) { return el.tagName === 'P' && el.textContent.trim(); });
                         if (lead) lead.classList.add('lead');
                     }
                     // a year of photos with no text: preview it from the captions
-                    if (!shipped && !lead) {
+                    if (!shipped && !lead && !bare) {
                         const alts = Array.from(item.querySelectorAll('img[alt]')).map(function(i) { return i.alt.trim(); }).filter(Boolean);
                         const pick = alts.filter(function(t, i) { return i % Math.max(1, Math.floor(alts.length / 4)) === 0; }).slice(0, 4);
                         if (pick.length) {
