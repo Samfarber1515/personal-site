@@ -80,12 +80,12 @@
     <style>
         :root {
             --ink: #000;
-            --muted: #8e8e93;
+            --muted: #6e6e73;
             --line: #d1d1d6;
             --them: #e9e9eb;
             --me: #007aff;
             --bg: #fff;
-            --link: #007aff;
+            --link: #0066cc;
             --green: #248a3d;
             --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
             --col: 680px;
@@ -140,7 +140,7 @@
             width: 44px;
             height: 44px;
             justify-content: center;
-            color: var(--me);
+            color: var(--link);
             background: none;
             border: 0;
             cursor: pointer;
@@ -193,7 +193,7 @@
             justify-content: center;
             width: 40px;
             height: 44px;
-            color: var(--me);
+            color: var(--link);
         }
 
         .social-icons a:hover { opacity: 0.6; }
@@ -230,7 +230,7 @@
         }
 
         .msg a { text-decoration: underline; }
-        .msg.them a { color: var(--me); }
+        .msg.them a { color: var(--link); }
 
         .msg.them { align-self: flex-start; background: var(--them); color: #000; }
         .msg.me { align-self: flex-end; background: var(--me); color: #fff; }
@@ -381,7 +381,7 @@
             font: inherit;
             font-size: 15px;
             font-weight: 500;
-            color: var(--me);
+            color: var(--link);
             background: none;
             border: 0;
             padding: 4px 0;
@@ -528,7 +528,7 @@
             padding: 5px 0;
         }
 
-        .field input::placeholder { color: #a1a1a6; }
+        .field input::placeholder { color: var(--muted); }
 
         .send {
             flex: none;
@@ -590,7 +590,7 @@
         .card .item.tap { position: relative; padding-right: 24px; cursor: pointer; }
         .card .item.tap::after { content: '\203A'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-size: 22px; color: #c7c7cc; }
         .card .item.tap:focus-visible { outline: 2px solid var(--me); outline-offset: 4px; border-radius: 8px; }
-        @media (hover: hover) { .card .item.tap:hover h3 .t, .card .item.tap:hover h3:not(:has(.t)) { color: var(--me); } }
+        @media (hover: hover) { .card .item.tap:hover h3 .t, .card .item.tap:hover h3:not(:has(.t)) { color: var(--link); } }
 
         .details.story { text-align: left; background: #fff; max-height: 92vh; padding-left: 20px; padding-right: 20px; }
         .details.story h2 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 18px 64px 14px 0; }
@@ -610,7 +610,7 @@
         .card .rest img, .card .rest iframe, .card .rest video { max-height: 320px; width: auto; }
         .card .panel-lead { display: none; }
 
-        .card-title { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: #8e8e93; padding: 12px 0 2px; }
+        .card-title { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--muted); padding: 12px 0 2px; }
 
         .card.menu { padding: 0; }
         .card.menu button {
@@ -632,7 +632,7 @@
         .card.menu button:active { background: #f2f2f7; }
         @media (hover: hover) { .card.menu button:hover { background: #f7f7fa; } }
         .card.menu b { display: block; font-size: 16px; line-height: 21px; font-weight: 600; }
-        .card.menu small { display: block; font-size: 13px; line-height: 17px; color: #8e8e93; }
+        .card.menu small { display: block; font-size: 13px; line-height: 17px; color: var(--muted); }
         .card.menu i { font-style: normal; font-size: 22px; color: #c7c7cc; }
 
         .card .item.list > p, .card .item.list .rest > p {
@@ -666,7 +666,7 @@
 
         /* ---------- iMessage composer ---------- */
         .who { background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
-        .who:hover h1 { color: var(--me); }
+        .who:hover h1 { color: var(--link); }
 
         .quicktype {
             display: grid;
@@ -752,7 +752,7 @@
             right: 16px;
             font: inherit;
             font-weight: 600;
-            color: var(--me);
+            color: var(--link);
             background: none;
             border: 0;
             cursor: pointer;
@@ -772,7 +772,7 @@
             padding: 10px 0 8px;
             background: #fff;
             border-radius: 12px;
-            color: var(--me);
+            color: var(--link);
             font-size: 12px;
             line-height: 14px;
             text-decoration: none;
@@ -783,7 +783,7 @@
         .details-section { background: #fff; border-radius: 12px; padding: 12px; text-align: left; }
         .details-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
         .details-head h3 { font-size: 17px; font-weight: 600; }
-        .details-head button { font: inherit; font-size: 15px; color: var(--me); background: none; border: 0; cursor: pointer; }
+        .details-head button { font: inherit; font-size: 15px; color: var(--link); background: none; border: 0; cursor: pointer; }
 
         /* writeups (hidden for now) */
         .writeup-page { display: none; }
@@ -855,12 +855,12 @@
                 <div class="item dated">
                     <h3><img class="logo" src="images/logos/gatewayx.jpg" alt="" width="36" height="36" loading="lazy"><span class="yr">2023</span><span class="t">Generalist Intern, Gateway X</span></h3>
                     <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Helped launch Bootstrapped Giants</li><li>Viral posts that reached millions</li><li>Jesse Pujji's "$1 billion venture studio" headline</li></ul></div>
-                    <p>Helped launch Bootstrapped Giants, a fast-growing media company for founders. My job was to help start & scale multi-million dollar businesses. I wrote viral posts that reached millions and created Jesse Pujji's main headline: building a $1 billion venture studio. Check out the posts: <a href="https://x.com/jspujji/status/1732025605875441773" target="_blank">here</a> and <a href="https://x.com/jspujji/status/1734202008352022923" target="_blank">here</a></p>
+                    <p>Helped launch Bootstrapped Giants, a fast-growing media company for founders. My job was to help start & scale multi-million dollar businesses. I wrote viral posts that reached millions and created Jesse Pujji's main headline: building a $1 billion venture studio. Two of the posts: <a href="https://x.com/jspujji/status/1732025605875441773" target="_blank" rel="noopener noreferrer">one</a> and <a href="https://x.com/jspujji/status/1734202008352022923" target="_blank" rel="noopener noreferrer">two</a>.</p>
                 </div>
                 <div class="item dated">
                     <h3><img class="logo" src="images/logos/boldvoice.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2022–2023</span><span class="t">Growth & Product, BoldVoice</span></h3>
                     <div class="shipped"><span class="shipped-label">Shipped</span><ul><li>Influencer campaign: thousands of downloads, campaign ROI up 150%</li><li>New subscription screen: opt-ins up 22%</li><li>Ambassador and customer advocacy program</li></ul></div>
-                    <p>Helped grow BoldVoice through ambassadors and customer advocacy, which was voted one of the best apps in the world by Google in 2021.</p>
+                    <p>Helped grow BoldVoice through ambassadors and customer advocacy. Google voted it one of the best apps in the world in 2021.</p>
                 </div>
                 <div class="item dated">
                     <h3><img class="logo" src="images/logos/jpmorgan.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2022</span><span class="t">Summer Analyst, J.P. Morgan</span></h3>
@@ -868,7 +868,7 @@
                 </div>
                 <div class="item dated">
                     <h3><img class="logo" src="images/logos/kunduz.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2021–2022</span><span class="t">Growth & Product, Kunduz</span></h3>
-                    <p>One of inc.com's 50 World-changing startups.</p>
+                    <p>One of Inc.'s 50 world-changing startups.</p>
                 </div>
                 <div class="item dated">
                     <h3><img class="logo" src="images/logos/gallagher.jpg" alt="" width="36" height="36" loading="lazy"><span class="yr">2021</span><span class="t">Summer Intern, Gallagher</span></h3>
@@ -898,7 +898,7 @@
                 <div class="item dated">
                     <h3><span class="logo emoji mono" aria-hidden="true">Z</span><span class="yr">2023–2025</span><span class="t">CEO & Co-Founder, Zealot (Acquired by UserEvidence)</span></h3>
                     <p>I had 3 credit hours left to graduate. I did not want to take another class.</p>
-                    <p>So I came up with a better idea: what if I used the company I was already starting as those 3 credits? The head of the business school said absolutely not. This was impossible. So I started digging through the school's rulebook and found a semi loophole with an independent study. I just needed someone to sponsor me. I cold emailed every professor until one said yes. We cut through every bottleneck and turned a process that was supposed to take 8 weeks into 24 hours.</p>
+                    <p>So I came up with a better idea: what if I used the company I was already starting as those 3 credits? The head of the business school said absolutely not. This was impossible. So I started digging through the school's rulebook and found a semi-loophole with an independent study. I just needed someone to sponsor me. I cold emailed every professor until one said yes. We cut through every bottleneck and turned a process that was supposed to take 8 weeks into 24 hours.</p>
                     <p>That taught me one of my favorite rules: the world is way more bendable than it looks if you just push :)</p>
                     <p>Now we were off. But the harder question was: what do we actually build? I'd been thinking a lot about what I call "tollway businesses" which is the infrastructure that enables companies to pass through into a big trend. The trend I kept coming back to was what I now call advocate marketing.</p>
                     <p>The core insight I had in mind was pretty simple (yet most VCs we spoke with didn't believe in it).</p>
@@ -950,7 +950,7 @@
                 </div>
                 <div class="item dated">
                     <h3><span class="logo emoji" aria-hidden="true">🏈</span><span class="yr">2020–2021</span><span class="t">Co-Founder, Postgame</span></h3>
-                    <p>First tech startup where I tried to build the LinkedIn for sports professionals with an ex-NFL player.</p>
+                    <p>My first tech startup. I tried to build the LinkedIn for sports professionals with an ex-NFL player.</p>
                 </div>
                 <div class="item dated">
                     <h3><img class="logo" src="images/logos/etsy.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2020–Present</span><span class="t">Twillows, the #1 tweet tapestry store on Etsy</span></h3>
@@ -973,7 +973,7 @@
                 <section class="panel" id="quests" data-title="Quests">
                 <div class="item dated">
                     <h3><img class="logo" src="images/logos/guinness.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2026</span><span class="t">Guinness World Record Holder (pending official review)</span></h3>
-                    <p>On July 9, 2026, I set the fastest time ever recorded for walking 10 meters holding a balloon between the knees — 3.5 seconds, beating the previous record of 3.91 seconds held by Swedish TV host Rickard Sjöberg since November 2025. Evidence is currently under review by Guinness World Records.</p>
+                    <p>On July 9, 2026, I set the fastest time ever recorded for walking 10 meters holding a balloon between the knees: 3.5 seconds, beating the previous record of 3.91 seconds held by Swedish TV host Rickard Sjöberg since November 2025. Evidence is currently under review by Guinness World Records.</p>
                     <p>As seen on: <a href="https://www.yahoo.com/news/world/articles/watch-chicago-man-walks-balloon-164953182.html" target="_blank" rel="noopener noreferrer">Yahoo News</a>, <a href="https://abc7chicago.com/post/chicago-man-sam-farber-makes-world-record-attempt-fastest-10-meters-walked-holding-balloon-between-legs/19472965/" target="_blank" rel="noopener noreferrer">ABC7 Chicago</a></p>
                     <div style="margin: 15px 0;">
                         <img src="https://i.imgur.com/g8ZUxKr.jpg" alt="Sam Farber GWR attempt" style="width: 100%; max-width: 500px; border-radius: 8px;">
@@ -999,7 +999,7 @@
                 </div>
                 <div class="item dated">
                     <h3><img class="logo" src="images/logos/butler.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2019–2022</span><span class="t">Ex-D1 Athlete, Butler Football</span></h3>
-                    <p>No, this isn't an error. Never stepped on the field lol. Amidst a labrum injury and also not being good enough I guess.</p>
+                    <p>No, this isn't an error. Never stepped on the field lol. Between a labrum injury and not being good enough, I guess.</p>
                     <p><a href="https://www.espn.com/college-football/player/_/id/4573920/sam-farber" target="_blank">My ESPN profile (complete with no stats)</a></p>
                     <img src="images/butler-football.png" alt="Butler Football roster page: Sam Farber, #18 WR" style="width: 100%; max-width: 400px; border-radius: 8px; margin-top: 15px; display: block;">
                 </div>
@@ -1451,7 +1451,7 @@
                 <div class="item dated">
                     <h3><span class="logo emoji" aria-hidden="true">🏃</span><span class="yr">2025</span><span class="t">Run a marathon (failed)</span></h3>
                     <p>Mile 22 out of 26. I passed out.</p>
-                    <p>Next thing I knew I was waking up to the medics restarting my heart on the way to the ER. Out of the corner of my eye I saw my fiancé trying to get in, but they wouldn't let her. Later found out she rode up front.</p>
+                    <p>Next thing I knew I was waking up to the medics restarting my heart on the way to the ER. Out of the corner of my eye I saw my fiancée trying to get in, but they wouldn't let her. Later found out she rode up front.</p>
                     <p>All I remember in that ambulance was asking the medics if I was going to die. They just wouldn't answer me. So I kept getting more and more scared.</p>
                     <p>I kept thinking this was it. My life was over. I thought about all the things I still wanted to do.</p>
                     <p>Then I got to the hospital and don't remember anything else.</p>
@@ -1473,13 +1473,13 @@
                     <p>2. <strong>Eat foods from the perimeter of grocery stores</strong> - I love going out to dinner, but I try to eat real food most of the time.</p>
                 </div>
                 <div class="item">
-                    <h3><span class="logo emoji" aria-hidden="true">💡</span>Other Things That Help</h3>
+                    <h3><span class="logo emoji" aria-hidden="true">💡</span>Other things that help</h3>
                     <p>• Annual cancer screening from Ezra. I have some history, so I want to stay preventative.</p>
                     <p>• Recently started monitoring my glucose with Lingo - we'll see what it says.</p>
                     <p>• Annual blood panel from Function Health. I paste my results into Claude and ask what I'm deficient in, then buy supplements to fix them.</p>
                 </div>
                 <div class="item">
-                    <h3><span class="logo emoji" aria-hidden="true">✅</span>Daily Habits I Try to Hit</h3>
+                    <h3><span class="logo emoji" aria-hidden="true">✅</span>Daily habits I try to hit</h3>
                     <p>• Get sunlight right when I wake up</p>
                     <p>• Some sort of movement (lifting, swimming, running, etc.)</p>
                     <p>• Green tea in the morning from <a href="https://www.japanteastudio108.com/" target="_blank">Japanese Tea Studio 108</a></p>
@@ -1595,7 +1595,7 @@
                 </div>
                 <div class="item">
                     <h3><span class="logo emoji" aria-hidden="true">✈️</span>Travel & Transportation</h3>
-                    <p>• Never get denied for a Visa again - competitor to VFS global, AI powered</p>
+                    <p>• Never get denied for a visa again - competitor to VFS global, AI powered</p>
                     <p>• Visabot - find and book appointments, competitor to VFS global</p>
                     <p>• Apple Pro real estate tours - why travel to different houses when you can see 10+ in VR</p>
                     <p>• Marketplace for bucket list items - tell them what you want to do, easily book end to end</p>
@@ -1715,7 +1715,7 @@
                 </div>
                 <div class="item">
                     <h3><span class="logo emoji" aria-hidden="true">⚖️</span>Compliance & Legal</h3>
-                    <p>• $500T lost everyday for scams. Always on system to monitor your life. We'll cover your scam cost if you ever get scammed</p>
+                    <p>• $500T lost every day to scams. Always on system to monitor your life. We'll cover your scam cost if you ever get scammed</p>
                     <p>• Annual bias check - independent yearly reviews produce simple scorecards companies can share</p>
                     <p>• Friendly home security - clear pricing, strong privacy defaults, helpful app</p>
                     <p>• VAT rails - small sellers struggle with VAT math across borders. One login calculates tax and files on time</p>
@@ -1755,7 +1755,7 @@
                     <button type="button" data-panel="projects" data-q="what have you built" data-a="stuff I started myself">Projects I started</button>
                     <button type="button" data-panel="quests" data-q="what quests have you done" data-a="random stuff I did just to see if I could">Quests</button>
                     <button type="button" data-panel="adventures" data-q="best adventures" data-a="stuff I&#x27;ve crossed off my f*ck it list">Adventures</button>
-                    <button type="button" data-panel="misogis" data-q="whats a misogi" data-a="one hard thing a year. 0 for 2 so far">Misogis</button>
+                    <button type="button" data-panel="misogis" data-q="what's a misogi" data-a="one hard thing a year. 0 for 2 so far">Misogis</button>
                     <button type="button" data-panel="health" data-q="how do you stay healthy" data-a="keeping it simple">Health</button>
                     <button type="button" data-panel="travel" data-q="travel recs" data-a="itineraries I&#x27;ve collected (not all mine)">Travel recs</button>
                     <button type="button" data-panel="ideas" data-q="startup ideas" data-a="steal these">Startup ideas</button>
@@ -2187,7 +2187,7 @@
                             const only = el.querySelector('a');
                             if (only && only.textContent.trim() === el.textContent.trim()) el.classList.add('link-row');
                         });
-                        const extra = lines.slice(5);
+                        const extra = lines.length > 8 ? lines.slice(5) : [];
                         if (!extra.length) return;
                         const more = document.createElement('div');
                         more.className = 'rest';
@@ -2327,6 +2327,7 @@
                 const topic = id && topics.find(function(t) { return t.dataset.panel === id; });
                 if (!topic) {
                     bubble('them', 'haha no clue. try one of these');
+                    suggest();
                     toBottom();
                     busy = false;
                     return;
