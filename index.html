@@ -619,7 +619,7 @@
             align-items: center;
             gap: 12px;
             width: 100%;
-            padding: 7px 14px 7px 12px;
+            padding: 7px 14px 7px 16px;
             font: inherit;
             text-align: left;
             background: none;
@@ -628,10 +628,9 @@
             color: #000;
         }
         /* inset separator: starts where the text starts, like iOS lists */
-        .card.menu button + button::before { content: ''; position: absolute; top: 0; left: 52px; right: 0; border-top: 0.5px solid #e5e5ea; }
+        .card.menu button + button::before { content: ''; position: absolute; top: 0; left: 16px; right: 0; border-top: 0.5px solid #e5e5ea; }
         .card.menu button:active { background: #e5e5ea; }
         @media (hover: hover) { .card.menu button:hover { background: #f7f7fa; } }
-        .card.menu .ic { flex: none; width: 28px; height: 28px; border-radius: 7px; background: #f2f2f7; display: flex; align-items: center; justify-content: center; font-size: 16px; }
         .card.menu b { flex: 1; font-size: 16px; line-height: 30px; font-weight: 500; }
         .card.menu i { font-style: normal; font-size: 22px; color: #c7c7cc; }
 
@@ -2262,18 +2261,6 @@
                 document.getElementById('story-done').focus();
             }
 
-            const ICONS = {
-                work: '💼',
-                projects: '🚀',
-                quests: '🏆',
-                adventures: '🌍',
-                misogis: '⛰️',
-                health: '🥗',
-                travel: '✈️',
-                ideas: '💡',
-                contact: '👋'
-            };
-
             function label(t) { return t.textContent.trim(); }
 
             // the list of everything on here, sent right after the intro
@@ -2283,8 +2270,7 @@
                 topics.forEach(function(t) {
                     const b = document.createElement('button');
                     b.type = 'button';
-                    b.innerHTML = '<span class="ic" aria-hidden="true"></span><b></b><i aria-hidden="true">\u203A</i>';
-                    b.querySelector('.ic').textContent = ICONS[t.dataset.panel] || '';
+                    b.innerHTML = '<b></b><i aria-hidden="true">\u203A</i>';
                     b.querySelector('b').textContent = label(t);
                     b.addEventListener('click', function() { converse(t.dataset.q, t.dataset.panel); });
                     card.appendChild(b);
