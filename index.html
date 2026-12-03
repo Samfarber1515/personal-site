@@ -104,6 +104,24 @@
   summary .n { color:#888; font-weight:400; margin-left:auto; }
   details ul { padding-bottom:6px; }
   details li { margin-bottom:10px; }
+  .intro { margin:20px 0 0; }
+  .intro + .intro { margin-top:10px; }
+  .job { display:flex; gap:14px; margin:0 0 20px; }
+  .job > div { flex:1; min-width:0; }
+  .lg { width:36px; height:36px; border-radius:8px; object-fit:cover; flex:none; border:1px solid #eee; }
+  .ltr { display:flex; align-items:center; justify-content:center; font-weight:700; color:#555; background:#f4f4f4; }
+  .jt { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+  .yr { color:#888; font-size:14px; white-space:nowrap; }
+  .job p { margin:2px 0 0; color:#333; }
+  .job .media, .job .video { margin-top:10px; }
+  .job .press { margin:8px 0 0; }
+  .tag { display:inline-block; font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding:2px 7px; border-radius:999px; background:#111; color:#fff; vertical-align:2px; margin-left:4px; }
+  .tag.failed { background:#fde8e8; color:#b42318; }
+  .tipwrap { position:relative; outline:none; }
+  .hov { color:#555; text-decoration:underline dotted; text-underline-offset:3px; cursor:help; }
+  .tip { display:none; position:absolute; left:0; top:calc(100% + 6px); z-index:5; width:min(340px,calc(100vw - 100px)); background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px; box-shadow:0 12px 30px rgba(0,0,0,.12); font-size:15px; line-height:1.5; color:#222; }
+  .tip img { width:100%; border-radius:6px; display:block; margin-bottom:8px; aspect-ratio:4/3; object-fit:cover; }
+  .tipwrap:hover .tip, .tipwrap:focus .tip, .tipwrap:focus-within .tip { display:block; }
 </style>
 </head>
 <body>
@@ -112,45 +130,97 @@
     <h1>Sam Farber</h1>
     <nav><a href="https://www.linkedin.com/in/samuel-farber" target="_blank" rel="noopener">LinkedIn</a></nav>
   </header>
+  <p class="intro">I've been building businesses since I was 6. Still haven't figured out the lemonade recipe tho.</p>
+  <p class="intro">Spending my time getting probably too deep into magic and trying to wake up without an alarm clock.</p>
 
   <h2>What I Do</h2>
-  <ul>
-    <li>Co-founded Zealot and sold it to UserEvidence at 24. Now I run advocacy there.</li>
-    <li>Was Chief of Staff to Shaan Puri. Before that, special projects for Jesse Pujji. Got both jobs by emailing them way too much.</li>
-    <li>Did banking at J.P. Morgan. Cold emailed my way in, spent a lot of time in spreadsheets.</li>
-  </ul>
-
-  <h2>Who I Am</h2>
-  <p>I've been building businesses since I was 6. Still haven't figured out the lemonade recipe tho.</p>
-  <p>Most of my time goes to thinking about tollway businesses, proof over hype, and how the world bends more than people think.</p>
-  <p>I also think a lot about magic.</p>
+    <div class="job">
+      <img class="lg" src="images/logos/needastamp.png" alt="" width="36" height="36" loading="lazy">
+      <div><div class="jt"><b>Need a Stamp</b><span class="yr">Now</span></div>
+      <p>Getting your shares out of old transfer agents like Computershare is a mess. I'm fixing that. <a href="https://needastamp.com" target="_blank" rel="noopener">needastamp.com</a></p></div>
+    </div>
+    <div class="job">
+      <span class="lg ltr">R</span>
+      <div><div class="jt"><b>Residently</b><span class="yr">Now</span></div>
+      <p>We do the Spain digital nomad visa paperwork so you don't have to. <a href="https://residently.ai" target="_blank" rel="noopener">residently.ai</a></p></div>
+    </div>
+    <div class="job">
+      <img class="lg" src="images/logos/zealot.png" alt="" width="36" height="36" loading="lazy">
+      <div><div class="jt"><b>Co-founder &amp; CEO, Zealot</b><span class="yr">2023–2025</span></div>
+      <p>Co-founded Zealot and sold it to UserEvidence at 24. Now I run advocacy there.</p></div>
+    </div>
+    <div class="job">
+      <img class="lg" src="images/logos/shaan-puri.jpg" alt="" width="36" height="36" loading="lazy">
+      <div><div class="jt"><b>Chief of Staff to Shaan Puri</b><span class="yr">2024</span></div>
+      <p>Got the job after sending him 50+ emails with ideas.</p></div>
+    </div>
+    <div class="job">
+      <img class="lg" src="images/logos/jpmorgan.png" alt="" width="36" height="36" loading="lazy">
+      <div><div class="jt"><b>Analyst, J.P. Morgan</b><span class="yr">2022–2024</span></div>
+      <p>Cold emailed my way in, spent a lot of time in spreadsheets.</p></div>
+    </div>
+    <div class="job">
+      <img class="lg" src="images/logos/gatewayx.jpg" alt="" width="36" height="36" loading="lazy">
+      <div><div class="jt"><b>Special Projects for Jesse Pujji, Gateway X</b><span class="yr">2023</span></div>
+      <p>Helped launch Bootstrapped Giants. Wrote posts that reached millions (<a href="https://x.com/jspujji/status/1732025605875441773" target="_blank" rel="noopener">one</a>, <a href="https://x.com/jspujji/status/1734202008352022923" target="_blank" rel="noopener">two</a>) and came up with his "$1 billion venture studio" headline.</p></div>
+    </div>
+    <div class="job">
+      <img class="lg" src="images/logos/boldvoice.png" alt="" width="36" height="36" loading="lazy">
+      <div><div class="jt"><b>Growth &amp; Product, BoldVoice (YC)</b><span class="yr">2022–2023</span></div>
+      <p>Ran influencer campaigns and built the ambassador program. Redid the subscription screen and opt-ins went up 22%.</p></div>
+    </div>
+    <div class="job">
+      <img class="lg" src="images/logos/kunduz.png" alt="" width="36" height="36" loading="lazy">
+      <div><div class="jt"><b>Growth &amp; Product, Kunduz (YC)</b><span class="yr">2021–2022</span></div>
+      <p>Inc. named it one of 50 world-changing startups.</p></div>
+    </div>
+    <div class="job">
+      <img class="lg" src="images/logos/gallagher.jpg" alt="" width="36" height="36" loading="lazy">
+      <div><div class="jt"><b>Summer Intern, Gallagher</b><span class="yr">2021</span></div>
+      <p>Did launch PR for the $30B Willis Towers Watson deal. Also got coffee and bagels.</p></div>
+    </div>
+    <div class="job">
+      <img class="lg" src="images/logos/dominos.png" alt="" width="36" height="36" loading="lazy">
+      <div><div class="jt"><b>Delivery Driver, Domino's</b><span class="yr">2018–2020</span></div>
+      <p>Delivered pizzas. Learned every shortcut in town.</p></div>
+    </div>
 
   <h2>Side Quests</h2>
-  <p>I can't sit still. Here's what I'm doing right now.</p>
-  <ul>
-    <li>Trying to break the Guinness World Record for fastest 10m with a balloon between your knees. I ran 3.44 and 3.57. The record is 3.91. They said no anyway. I'm going back.
+    <div class="job">
+      <img class="lg" src="images/logos/guinness.png" alt="" width="36" height="36" loading="lazy">
+      <div><div class="jt"><b>Guinness World Record attempt</b><span class="yr">2026</span></div>
+      <p>Trying to break the Guinness World Record for fastest 10m with a balloon between your knees. I ran 3.44 and 3.57. The record is 3.91. They said no anyway. I'm going back.
       <p class="press">On <a href="https://abc7chicago.com/post/chicago-man-sam-farber-makes-world-record-attempt-fastest-10-meters-walked-holding-balloon-between-legs/19472965/" target="_blank" rel="noopener">ABC7 Chicago</a> and <a href="https://www.yahoo.com/news/world/articles/watch-chicago-man-walks-balloon-164953182.html" target="_blank" rel="noopener">Yahoo News</a>.</p>
       <div class="media">
         <img src="https://i.imgur.com/g8ZUxKr.jpg" alt="Sam walking 10 meters with a balloon between his knees" loading="lazy">
         <img src="images/world-record-attempt-on-abc7.jpg" alt="The world record attempt on ABC7" loading="lazy">
       </div>
-      <div class="video"><iframe src="https://abc7chicago.com/video/embed?pid=19472995" title="ABC7 Chicago story" allowfullscreen loading="lazy"></iframe></div>
-    </li>
-    <li>Selling funny tweets on mugs and shirts in my <a href="https://www.etsy.com/shop/TweetsOnThings" target="_blank" rel="noopener">Etsy shop</a>. Yes, really.</li>
-    <li><a href="https://needastamp.com" target="_blank" rel="noopener">Need a Stamp</a>. Getting your shares out of old transfer agents like Computershare is a mess. I'm fixing that.</li>
-    <li><a href="https://residently.ai" target="_blank" rel="noopener">Residently</a>. We do the Spain digital nomad visa paperwork so you don't have to.</li>
-    <li>Carrying my wife at the Wife Carrying World Championship in Finland.</li>
-    <li>Chasing a football roster spot in Europe.</li>
-    <li>Getting serious about magic.</li>
-  </ul>
+      <div class="video"><iframe src="https://abc7chicago.com/video/embed?pid=19472995" title="ABC7 Chicago story" allowfullscreen loading="lazy"></iframe></div></p></div>
+    </div>
+    <div class="job">
+      <img class="lg" src="images/logos/etsy.png" alt="" width="36" height="36" loading="lazy">
+      <div><div class="jt"><b>TweetsOnThings</b><span class="yr">2020–Now</span></div>
+      <p>Funny tweets on mugs and shirts. Found an Etsy SEO trick and became the #1 seller of stuff with tweets on it. $100K in sales so far. <a href="https://www.etsy.com/shop/TweetsOnThings" target="_blank" rel="noopener">The shop</a></p></div>
+    </div>
+    <div class="job">
+      <span class="lg ltr">M</span>
+      <div><div class="jt"><b>The Madden ring</b><span class="yr">2019–2020</span></div>
+      <p>Ran the #1 underground Madden gambling ring in the world. Matched up the best players and took 50% of every game.</p></div>
+    </div>
+    <div class="job">
+      <span class="lg ltr">M</span>
+      <div><div class="jt"><b>Sprint triathlon in 1:30 <span class="tag">Misogi</span> <span class="tag failed">Failed</span></b><span class="yr">2026</span></div>
+      <p class="tipwrap" tabindex="0"><span class="hov">What happened</span>
+        <span class="tip"><img src="images/the-bike-leg-of-the-triathlon.jpg" alt="The bike leg of the triathlon" loading="lazy">SuperTri Chicago. Finished in 1:37:26, so I missed it by about 7 minutes. Swim and run were fast. Didn't train enough on the bike. But I finished, and last year I ended up in the hospital. Ironman next.</span></p></div>
+    </div>
+    <div class="job">
+      <span class="lg ltr">M</span>
+      <div><div class="jt"><b>Run a marathon <span class="tag">Misogi</span> <span class="tag failed">Failed</span></b><span class="yr">2025</span></div>
+      <p class="tipwrap" tabindex="0"><span class="hov">What happened</span>
+        <span class="tip"><img src="images/in-the-hospital-after-the-marathon.jpg" alt="In the hospital after the marathon" loading="lazy">Passed out at mile 22 of 26 and woke up to medics restarting my heart. It was rhabdomyolysis. Normal CK is around 500, mine was 50K+. Almost a week in the hospital on IV. Now I pace myself.</span></p></div>
+    </div>
 
   <h2>Business Ideas</h2>
-  <p>I write down every business idea I have. These are all of them. Steal any you want.</p>
-  <ul>
-    <li>No Razor. A hair remover that doesn't smell, is good for your skin, and takes under a minute. Working on samples with labs now.</li>
-    <li>A toll road for brokerages. Let them move shares in for free and pay us for it.</li>
-    <li>More coming. <a href="mailto:hisamfarber@gmail.com">Email me</a> yours.</li>
-  </ul>
   <div class="ideas">
     <details>
       <summary>Some of my favorites <span class="n">35</span></summary>
