@@ -590,6 +590,15 @@
         @media (hover: hover) { .card .item.tap:hover h3 .t, .card .item.tap:hover h3:not(:has(.t)) { color: var(--link); } }
 
         .details.story { text-align: left; background: #fff; max-height: 92vh; padding-left: 20px; padding-right: 20px; }
+        /* wide screens: a centered card, like sheets on iPad and Mac */
+        @media (min-width: 700px) {
+            .details.story { top: 50%; bottom: auto; width: min(560px, 90vw); max-height: 80vh; border-radius: 14px; padding: 8px 28px 28px; transform: translate(-50%, -50%); animation-name: sheet-center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); }
+            .details.story .grabber { visibility: hidden; }
+        }
+        @keyframes sheet-center {
+            from { transform: translate(-50%, calc(-50% + 16px)); opacity: 0; }
+            to { transform: translate(-50%, -50%); opacity: 1; }
+        }
         .details.story h2 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 18px 64px 14px 0; }
         .story-body p { font-size: 17px; line-height: 25px; margin: 0 0 14px; }
         .story-body img, .story-body video { display: block; max-width: 100%; height: auto; border-radius: 14px; margin: 0 0 14px; }
