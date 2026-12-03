@@ -580,7 +580,9 @@
         .card .shipped { display: none; }
         .story-body .shipped { background: none; padding: 0; margin: 0 0 16px; }
         .story-body .shipped-label { display: none; }
-        .story-body .shipped li { font-size: 16px; line-height: 22px; }
+        .story-body .shipped ul { padding: 0; margin: 0; }
+        .story-body .shipped li { font-size: 17px; line-height: 25px; padding-left: 0; }
+        .story-body .shipped li::before { display: none; }
 
         .card .item:has(> h3 > .logo) { padding-left: 48px; position: relative; }
         .card .item .logo { position: absolute; left: 0; top: 13px; width: 36px; height: 36px; border-radius: 9px; object-fit: cover; border: 0.5px solid #e5e5ea; background: #fff; }
