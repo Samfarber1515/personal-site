@@ -1759,9 +1759,12 @@
                     <button type="button" data-panel="work" data-q="what do you do" data-a="jobs where I worked for someone else">Jobs I&#x27;ve had</button>
                     <button type="button" data-panel="projects" data-q="what have you built" data-a="companies and side projects I started myself">Things I started</button>
                     <button type="button" data-panel="quests" data-q="what quests have you done" data-a="random stuff I did just to see if I could">Quests</button>
-                    <button type="button" data-panel="adventures" data-q="best adventures" data-a="stuff I&#x27;ve crossed off my f*ck it list">Adventures</button>
-                    <button type="button" data-panel="ideas" data-q="startup ideas" data-a="steal these">Startup ideas</button>
-                    <button type="button" data-panel="contact" data-q="how do i reach you" data-a="email me &lt;a href=&quot;https://mail.google.com/mail/?view=cm&amp;amp;fs=1&amp;amp;to=hisamfarber@gmail.com&amp;amp;su=Hey%20Sam&amp;amp;body=Hey%2C%20it%27s%20Sam.%20If%20you%20decided%20to%20click%20this%20button%2C%20it%20means%20something%20I%20wrote%20resonated%20with%20you!%0D%0A%0D%0AI&amp;#x27;m%20glad%20using%20Cursor%20to%20build%20this%20wasn&amp;#x27;t%20a%20complete%20waste%20of%20time%20%3A)%0D%0A%0D%0AExcited%20to%20meet%20you!%0D%0A%0D%0A--&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;here&lt;/a&gt; or find me on &lt;a href=&quot;https://www.linkedin.com/in/samuel-farber&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;linkedin&lt;/a&gt;">Contact me</button>
+                    <button type="button" data-panel="adventures" data-q="what adventures have you been on?" data-a="stuff I&#x27;ve crossed off my f*ck it list">Adventures</button>
+                    <button type="button" data-panel="ideas" data-q="what biz ideas do you have?" data-a="steal these">Startup ideas</button>
+                    <button type="button" data-panel="misogis" data-q="what hard thing do you do every year?" data-a="one big challenge a year. I don&#x27;t always make it">Yearly misogis</button>
+                    <button type="button" data-panel="health" data-q="how do you stay healthy?" data-a="here&#x27;s where I&#x27;m at and what I do">Health</button>
+                    <button type="button" data-panel="travel" data-q="where should I travel?" data-a="itineraries I&#x27;ve collected, steal them">Travel</button>
+                    <button type="button" data-panel="contact" data-q="how do I reach you?" data-a="email me &lt;a href=&quot;https://mail.google.com/mail/?view=cm&amp;amp;fs=1&amp;amp;to=hisamfarber@gmail.com&amp;amp;su=Hey%20Sam&amp;amp;body=Hey%2C%20it%27s%20Sam.%20If%20you%20decided%20to%20click%20this%20button%2C%20it%20means%20something%20I%20wrote%20resonated%20with%20you!%0D%0A%0D%0AI&amp;#x27;m%20glad%20using%20Cursor%20to%20build%20this%20wasn&amp;#x27;t%20a%20complete%20waste%20of%20time%20%3A)%0D%0A%0D%0AExcited%20to%20meet%20you!%0D%0A%0D%0A--&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;here&lt;/a&gt; or find me on &lt;a href=&quot;https://www.linkedin.com/in/samuel-farber&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;linkedin&lt;/a&gt;">Contact me</button>
                 </div>
                 <form class="entry" id="entry" autocomplete="off">
                     <label class="field">
@@ -2120,8 +2123,11 @@
                 work: ['work', 'job', 'w2', 'career', 'resume', 'experience', 'do you do', 'morgan', 'jpm', 'shaan', 'userevidence', 'boldvoice', 'gallagher', 'kunduz', 'domino', 'gateway', 'jesse', 'pujji'],
                 projects: ['built', 'build', 'project', 'zealot', 'company', 'business', 'twillow', 'etsy', 'stamp', 'invest', 'angel', 'startup you', 'madden'],
                 quests: ['quest', 'record', 'guinness', 'balloon', 'tiktok', 'viral', 'football', 'butler', 'google maps', 'pencil', 'money glitch'],
-                adventures: ['adventure', 'fun', 'trips', 'f*ck'],
+                adventures: ['adventure', 'fun', 'f*ck'],
                 ideas: ['idea', 'steal'],
+                misogis: ['misogi', 'challenge', 'marathon', 'triathlon', 'every year', 'hard thing', 'rhabdo'],
+                health: ['health', 'healthy', 'habit', 'gym', 'diet', 'sleep'],
+                travel: ['travel', 'itinerar', 'trip', 'where should i go', 'vacation'],
                 contact: ['email', 'contact', 'reach', 'hire', 'talk', 'linkedin', 'meet', 'call', 'dm', 'hi', 'hey', 'hello']
             };
 
@@ -2288,16 +2294,16 @@
                 return add(card);
             }
 
-            // everything that isn't on the timeline, as quick buttons
+            // everything that isn't on the timeline, as questions you can tap
             function pills() {
                 const row = document.createElement('div');
                 row.className = 'pills';
-                ['adventures', 'ideas', 'contact'].forEach(function(id) {
+                ['ideas', 'adventures', 'misogis', 'health', 'travel', 'contact'].forEach(function(id) {
                     const t = topics.find(function(x) { return x.dataset.panel === id; });
                     if (!t) return;
                     const b = document.createElement('button');
                     b.type = 'button';
-                    b.textContent = label(t);
+                    b.textContent = t.dataset.q;
                     b.addEventListener('click', function() { converse(t.dataset.q, t.dataset.panel); });
                     row.appendChild(b);
                 });
