@@ -605,6 +605,10 @@
         .story-body iframe { display: block; width: 100%; max-width: 100%; border: 0; border-radius: 14px; margin: 0 0 14px; }
         .story-body iframe[width="640"] { height: auto; aspect-ratio: 16 / 9; }
         .story-body ul { margin: 0 0 14px; padding-left: 20px; }
+        /* photos in a sheet: fill each tile, run edge to edge of the sheet */
+        .story-body .carousel-item img { height: 100%; max-width: none; margin: 0; }
+        .story-body .carousel { margin: 4px -20px 0; padding: 0 20px; scroll-padding-left: 20px; }
+        @media (min-width: 700px) { .story-body .carousel { margin: 4px -28px 0; padding: 0 28px; scroll-padding-left: 28px; } }
 
         .card .more { font-size: 14px; padding: 6px 0 0; margin: 0; }
         .card .more::after { content: ' \203A'; }
