@@ -2266,7 +2266,8 @@
                 const yrs = function(item) {
                     const y = (item.querySelector('.yr') || {}).textContent || '';
                     const all = y.match(/\d{4}/g) || ['0'];
-                    return [+all[0], /present/i.test(y) ? 9999 : +all[all.length - 1]];
+                    // order by when it ended; ongoing side things sit where they started
+                    return [/present/i.test(y) ? +all[0] : +all[all.length - 1], +all[0]];
                 };
                 const items = [];
                 ['work', 'projects', 'quests'].forEach(function(id) {
