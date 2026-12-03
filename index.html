@@ -622,7 +622,7 @@
 
         .card-title { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; color: var(--muted); padding: 12px 0 2px; }
 
-        /* life timeline: one rail through the logos, oldest at top */
+        /* life timeline: one rail through the logos, newest at top */
         .card.timeline .item { border-top: 0; padding: 10px 0; }
         .card.timeline .item:has(> h3 > .logo)::before { content: ''; position: absolute; left: 18px; top: 0; bottom: 0; border-left: 1px solid #e5e5ea; }
         .card.timeline .item:first-of-type::before { top: 28px; }
@@ -896,7 +896,7 @@
                 </div>
                 </section>
                 <section class="panel" id="projects" data-title="Projects">
-                <div class="item dated">
+                <div class="item dated" hidden>
                     <h3><img class="logo" src="images/logos/needastamp.png" alt="" width="36" height="36" loading="lazy"><span class="yr">2026–Present</span><span class="t">Need a Stamp</span></h3>
                     <p>building it now. <a href="https://needastamp.com" target="_blank" rel="noopener noreferrer">needastamp.com</a></p>
                 </div>
@@ -2261,7 +2261,7 @@
 
             function label(t) { return t.textContent.trim(); }
 
-            // my life in order: every dated row from jobs, things I started and quests, oldest first
+            // my life in order: every dated row from jobs, things I started and quests, newest first
             function timelineCard() {
                 const yrs = function(item) {
                     const y = (item.querySelector('.yr') || {}).textContent || '';
@@ -2270,9 +2270,9 @@
                 };
                 const items = [];
                 ['work', 'projects', 'quests'].forEach(function(id) {
-                    document.querySelectorAll('#' + id + ' > .item.dated').forEach(function(el) { items.push(el.cloneNode(true)); });
+                    document.querySelectorAll('#' + id + ' > .item.dated:not([hidden])').forEach(function(el) { items.push(el.cloneNode(true)); });
                 });
-                items.sort(function(a, b) { const x = yrs(a), y = yrs(b); return x[0] - y[0] || x[1] - y[1]; });
+                items.sort(function(a, b) { const x = yrs(a), y = yrs(b); return y[0] - x[0] || y[1] - x[1]; });
                 const panel = document.createElement('section');
                 panel.className = 'panel';
                 items.forEach(function(el) { panel.appendChild(el); });
