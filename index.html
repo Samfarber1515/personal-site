@@ -578,12 +578,6 @@
         }
 
         .card .shipped { display: none; }
-        .story-body .shipped { background: none; padding: 0; margin: 0 0 16px; }
-        .story-body .shipped-label { display: none; }
-        .story-body .shipped ul { list-style: disc; padding: 0 0 0 22px; margin: 0; }
-        .story-body .shipped li::marker { color: #8e8e93; }
-        .story-body .shipped li { font-size: 17px; line-height: 25px; padding-left: 0; }
-        .story-body .shipped li::before { display: none; }
 
         .card .item:has(> h3 > .logo) { padding-left: 48px; position: relative; }
         .card .item .logo { position: absolute; left: 0; top: 13px; width: 36px; height: 36px; border-radius: 9px; object-fit: cover; border: 0.5px solid #e5e5ea; background: #fff; }
@@ -1753,7 +1747,7 @@
             <div class="composer-inner">
                 <div class="quicktype" id="quicktype" aria-label="Suggestions"></div>
                 <div class="topics" hidden>
-                    <button type="button" data-panel="work" data-q="what do you do" data-a="jobs where I worked for someone else, and what I shipped">Jobs I&#x27;ve had</button>
+                    <button type="button" data-panel="work" data-q="what do you do" data-a="jobs where I worked for someone else">Jobs I&#x27;ve had</button>
                     <button type="button" data-panel="projects" data-q="what have you built" data-a="companies and side projects I started myself">Things I started</button>
                     <button type="button" data-panel="quests" data-q="what quests have you done" data-a="random stuff I did just to see if I could">Quests</button>
                     <button type="button" data-panel="adventures" data-q="best adventures" data-a="stuff I&#x27;ve crossed off my f*ck it list">Adventures</button>
@@ -2246,8 +2240,6 @@
                 t.querySelectorAll('.logo').forEach(function(l) { l.remove(); });
                 storyTitle.textContent = t.textContent.trim();
                 storyBody.innerHTML = '';
-                const shipped = item.querySelector('.shipped');
-                if (shipped) storyBody.appendChild(shipped.cloneNode(true));
                 if (lead && !lead.dataset.gen) storyBody.appendChild(lead.cloneNode(true)).className = '';
                 Array.from(box.children).forEach(function(el) { storyBody.appendChild(el.cloneNode(true)); });
                 story.hidden = false;
