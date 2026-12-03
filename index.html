@@ -673,15 +673,18 @@
         .who { background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
         .who:hover h1 { color: var(--link); }
 
+        /* suggested replies: blue outlined pills, like iMessage */
         .quicktype {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            margin: 0 8px 8px;
-            border-radius: 10px;
-            background: #fff;
-            box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12);
-            overflow: hidden;
+            display: flex;
+            gap: 6px;
+            margin: 0 0 8px;
+            padding: 0 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
         }
+
+        .quicktype::-webkit-scrollbar { display: none; }
+        .quicktype button:first-child { margin-left: auto; }
 
         .quicktype:empty { display: none; }
 
@@ -689,19 +692,18 @@
             font: inherit;
             font-size: 15px;
             line-height: 19px;
-            color: #000;
-            background: none;
-            border: 0;
-            padding: 9px 6px;
+            color: var(--link);
+            background: #fff;
+            border: 1px solid var(--link);
+            border-radius: 18px;
+            padding: 6px 13px;
             cursor: pointer;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            flex: none;
         }
 
-        .quicktype button + button { border-left: 0.5px solid #d1d1d6; }
-        .quicktype button:active { background: #e5e5ea; }
-        @media (hover: hover) { .quicktype button:hover { background: #f2f2f7; } }
+        .quicktype button:active { background: var(--link); color: #fff; }
+        @media (hover: hover) { .quicktype button:hover { background: #eef5ff; } }
 
         .entry { display: flex; align-items: center; gap: 8px; padding: 0 8px; }
 
@@ -2276,14 +2278,14 @@
                 return add(card);
             }
 
-            // three suggestions at a time, like the keyboard bar
+            // three suggested replies at a time: the question it sends
             function suggest() {
                 const next = topics.filter(function(t) { return !asked.has(t.dataset.panel); }).slice(0, 3);
                 quick.innerHTML = '';
                 next.forEach(function(t) {
                     const b = document.createElement('button');
                     b.type = 'button';
-                    b.textContent = label(t);
+                    b.textContent = t.dataset.q;
                     b.addEventListener('click', function() { converse(t.dataset.q, t.dataset.panel); });
                     quick.appendChild(b);
                 });
