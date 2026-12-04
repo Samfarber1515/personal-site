@@ -119,11 +119,10 @@
   .press { margin:8px 0 0; }
   .media { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
   .media img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; }
-  .watch { position:relative; display:block; border-radius:8px; overflow:hidden; }
-  .watch img { transition:transform .4s cubic-bezier(.2,.8,.2,1); }
-  .watch:hover img { transform:scale(1.03); }
-  .watch .play { position:absolute; left:10px; bottom:10px; display:flex; align-items:center; gap:6px; background:rgba(0,0,0,.72); color:#fff; font-size:13px; font-weight:500; padding:5px 11px 5px 9px; border-radius:999px; white-space:nowrap; backdrop-filter:blur(6px); }
-  .watch .play svg { width:11px; height:11px; }
+  .video { position:relative; aspect-ratio:16/9; margin-top:14px; border-radius:10px; overflow:hidden; background:#111; box-shadow:0 1px 2px rgba(0,0,0,.06), 0 10px 30px rgba(0,0,0,.10); }
+  .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .media.small { grid-template-columns:repeat(4,1fr); margin-top:8px; }
+  .media.small img { border-radius:6px; }
   .tags { white-space:nowrap; }
   .tag { display:inline-block; font-size:11px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; padding:1px 7px; border-radius:6px; background:var(--ink); color:#fff; vertical-align:2px; margin-left:4px; }
   .tag.failed { background:#fdecec; color:#b42318; }
@@ -234,9 +233,10 @@
       <div><div class="jt"><b>Guinness World Record attempt</b><span class="yr">2026</span></div>
       <p>Trying to break the Guinness World Record for fastest 10m with a balloon between your knees. I ran 3.44 and 3.57. The record is 3.91. They said no anyway. I'm going back.</p>
       <p class="press">On <a href="https://abc7chicago.com/post/chicago-man-sam-farber-makes-world-record-attempt-fastest-10-meters-walked-holding-balloon-between-legs/19472965/" target="_blank" rel="noopener">ABC7 Chicago</a> and <a href="https://www.yahoo.com/news/world/articles/watch-chicago-man-walks-balloon-164953182.html" target="_blank" rel="noopener">Yahoo News</a>.</p>
-      <div class="media">
+      <div class="video"><iframe src="https://abc7chicago.com/video/embed?pid=19472995" title="ABC7 Chicago: Chicago man makes world record attempt" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>
+      <div class="media small">
         <img src="https://i.imgur.com/g8ZUxKr.jpg" alt="Sam walking 10 meters with a balloon between his knees" loading="lazy">
-        <a class="watch" href="https://abc7chicago.com/post/chicago-man-sam-farber-makes-world-record-attempt-fastest-10-meters-walked-holding-balloon-between-legs/19472965/" target="_blank" rel="noopener"><img src="images/world-record-attempt-on-abc7.jpg" alt="The world record attempt on ABC7" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg>Watch on ABC7</span></a>
+        <img src="images/world-record-attempt-on-abc7.jpg" alt="The world record attempt on ABC7" loading="lazy">
       </div></div>
     </div>
     <div class="job">
