@@ -96,7 +96,7 @@
   section { margin-top:64px; }
   h2 { font-size:15px; font-weight:600; color:var(--ink); margin:0 0 20px; letter-spacing:-.005em; }
   @media (min-width:820px) {
-    section { display:grid; grid-template-columns:150px 1fr; column-gap:32px; align-items:start; }
+    section { display:grid; grid-template-columns:150px minmax(0,1fr); column-gap:32px; align-items:start; }
     h2 { position:sticky; top:28px; margin:0; padding-top:1px; color:var(--mute); font-weight:500; }
   }
   p { margin:0 0 14px; }
@@ -124,6 +124,11 @@
   .media.small { grid-template-columns:repeat(4,1fr); margin-top:8px; }
   .media.small img { border-radius:6px; }
   .shot { display:block; width:100%; max-width:360px; border-radius:8px; margin-top:12px; box-shadow:0 0 0 1px rgba(0,0,0,.06); }
+  .strip { display:flex; gap:10px; overflow-x:auto; margin:12px 0 0; padding:0 0 6px; scroll-snap-type:x mandatory; scrollbar-width:thin; }
+  .strip figure { margin:0; flex:0 0 156px; scroll-snap-align:start; }
+  .strip img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; box-shadow:0 0 0 1px rgba(0,0,0,.06); transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+  .strip a:hover img { transform:scale(1.03); }
+  .strip figcaption { font-size:12.5px; line-height:1.4; color:var(--mute); margin-top:6px; }
   .tags { white-space:nowrap; }
   .tag { display:inline-block; font-size:11px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; padding:1px 7px; border-radius:6px; background:var(--ink); color:#fff; vertical-align:2px; margin-left:4px; }
   .tag.failed { background:#fdecec; color:#b42318; }
@@ -185,17 +190,33 @@
     <div class="job">
       <img class="lg" src="images/logos/zealot.png" alt="" width="36" height="36" loading="lazy">
       <div><div class="jt"><b>Co-founder &amp; CEO, Zealot</b><span class="yr">2023–2025</span></div>
-      <p>Co-founded Zealot and sold it to UserEvidence at 24.</p></div>
+      <p>Co-founded Zealot and sold it to UserEvidence at 24.</p>
+      <div class="strip">
+        <figure><a href="images/zealot-pizza-box-definition.jpg" target="_blank" rel="noopener"><img src="images/zealot-pizza-box-definition.jpg" alt="Zealot definition on a pizza box" loading="lazy"></a><figcaption>Where the brand started.</figcaption></figure>
+        <figure><a href="images/zealot-83b-election-tweet.jpg" target="_blank" rel="noopener"><img src="images/zealot-83b-election-tweet.jpg" alt="My old tweet: hopefully my $42.50 investment turns into something in a few years" loading="lazy"></a><figcaption>Hopefully my $42.50 turns into something.</figcaption></figure>
+        <figure><a href="images/zealot-late-night-demos.jpg" target="_blank" rel="noopener"><img src="images/zealot-late-night-demos.jpg" alt="Doing demos late at night" loading="lazy"></a><figcaption>Demos at 9:15pm.</figcaption></figure>
+        <figure><a href="images/zealot-acquisition-call-with-cofounders.jpg" target="_blank" rel="noopener"><img src="images/zealot-acquisition-call-with-cofounders.jpg" alt="On the call with Srikar and Brandon when the proposed acquisition email came in" loading="lazy"></a><figcaption>On the call with Srikar and Brandon when the M&amp;A email came in.</figcaption></figure>
+        <figure><a href="images/zealot-acquired-notification.jpg" target="_blank" rel="noopener"><img src="images/zealot-acquired-notification.jpg" alt="The notification when we'd been acquired" loading="lazy"></a><figcaption>We've been acquired :)</figcaption></figure>
+        <figure><a href="images/yahoo-finance-zealot-acquisition.jpg" target="_blank" rel="noopener"><img src="images/yahoo-finance-zealot-acquisition.jpg" alt="UserEvidence acquires Zealot, raises $7M, on Yahoo Finance" loading="lazy"></a><figcaption>The acquisition on Yahoo Finance.</figcaption></figure>
+      </div></div>
     </div>
     <div class="job">
       <img class="lg" src="images/logos/shaan-puri.jpg" alt="" width="36" height="36" loading="lazy">
       <div><div class="jt"><b>Chief of Staff to Shaan Puri</b><span class="yr">2024</span></div>
-      <p>Got the job after sending him 50+ emails with ideas.</p></div>
+      <p>Got the job after sending him 50+ emails with ideas.</p>
+      <div class="strip">
+        <figure><a href="images/recording-my-first-million.jpg" target="_blank" rel="noopener"><img src="images/recording-my-first-million.jpg" alt="Recording My First Million with Shaan and Arie" loading="lazy"></a><figcaption>Recording My First Million with Shaan and Arie.</figcaption></figure>
+        <figure><a href="images/shaan-advice-to-22yo-chief-of-staff.jpg" target="_blank" rel="noopener"><img src="images/shaan-advice-to-22yo-chief-of-staff.jpg" alt="Shaan's advice to his 22yo chief of staff" loading="lazy"></a><figcaption>One of the best pieces of advice I got from Shaan.</figcaption></figure>
+        <figure><a href="images/shaan-how-to-go-viral-framework.jpg" target="_blank" rel="noopener"><img src="images/shaan-how-to-go-viral-framework.jpg" alt="Shaan's framework: how to go viral on social media" loading="lazy"></a><figcaption>Shaan's "how to go viral" framework.</figcaption></figure>
+      </div></div>
     </div>
     <div class="job">
       <img class="lg" src="images/logos/jpmorgan.png" alt="" width="36" height="36" loading="lazy">
       <div><div class="jt"><b>Analyst, J.P. Morgan</b><span class="yr">2022–2024</span></div>
-      <p>Cold emailed my way in, spent a lot of time in spreadsheets.</p></div>
+      <p>Cold emailed my way in, spent a lot of time in spreadsheets.</p>
+      <div class="strip">
+        <figure><a href="https://i.imgur.com/YKBypc2.jpg" target="_blank" rel="noopener"><img src="https://i.imgur.com/YKBypc2.jpg" alt="Pointing at my J.P. Morgan termination email" loading="lazy"></a><figcaption>Pointing at my termination email.</figcaption></figure>
+      </div></div>
     </div>
     <div class="job">
       <img class="lg" src="images/logos/gatewayx.jpg" alt="" width="36" height="36" loading="lazy">
